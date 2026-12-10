@@ -6,5 +6,6 @@ zone: [back]
 category: brush
 image: /assets/uploads/temp/products/long-shower-puff-brush.jpg
 image_alt: 분홍 샤워볼이 달린 롱 핸들 브러시 (임시 사진)
+price: "3,000원"
 order: 12
 ---

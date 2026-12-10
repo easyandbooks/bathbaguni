@@ -52,7 +52,7 @@
       <div>
         <h2>고객 안내</h2>
         <ul>
-          <li>{% if site.channels.store_url %}<a href="{{ site.channels.store_url }}" rel="noopener" target="_blank">{{ site.channels.store_label or "온라인 스토어" }}</a>{% else %}<span class="muted-f">온라인 스토어: 오픈 준비 중</span>{% endif %}</li>
+          {% if site.channels.store_url %}<li><a href="{{ site.channels.store_url }}" rel="noopener" target="_blank">{{ site.channels.store_label or "온라인 스토어" }}</a></li>{% endif %}
           {% if site.channels.smartstore_url and site.channels.smartstore_url != site.channels.store_url %}<li><a href="{{ site.channels.smartstore_url }}" rel="noopener" target="_blank">스마트스토어</a></li>{% endif %}
           {% if site.channels.instagram_url %}<li><a href="{{ site.channels.instagram_url }}" rel="noopener" target="_blank">인스타그램</a></li>{% endif %}
           {% if site.contact.email %}<li>이메일 <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}

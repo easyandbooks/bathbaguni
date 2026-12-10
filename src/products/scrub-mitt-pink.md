@@ -6,5 +6,6 @@ zone: [body]
 category: k-scrub
 image: /assets/uploads/temp/products/scrub-mitt-pink.jpg
 image_alt: 팔에 낀 분홍색 바디 스크럽 장갑 (임시 사진)
+price: "3,000원"
 order: 3
 ---
