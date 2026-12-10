@@ -510,3 +510,27 @@ h1{color:var(--ink)}
 :root{--radius:0;--radius-sm:0}
 .section--sky{background:var(--blue-soft)}
 .section-head h2 .en,h2 .en{color:var(--blue);font-family:var(--serif-en);letter-spacing:.06em}
+
+/* ===== 모든 서체: 고딕(산세리프) ===== */
+:root{--serif:var(--font);--serif-en:var(--font);--display:var(--font)}
+h1,h2,h3,.display,.lx-h1,.lx-h2,.lx-label-en,.tile-title,.lx-wordmark,.logo{font-family:var(--font)}
+h1,h2,.lx-h1,.lx-h2{font-weight:700;letter-spacing:-.02em}
+.lx-h2-en,.lx-kicker{font-weight:600;font-size:.72rem;letter-spacing:.2em}
+.lx-h2 .lx-h2-en{font-size:.5em}
+.lx-sub,.lx-no{font-style:normal}
+.lx-sub{font-size:1.05rem}
+.lx-label-en{font-weight:700;letter-spacing:.04em;font-size:clamp(1.4rem,3.6vw,2.4rem)}
+.lx-tiles .lx-label-en{font-size:clamp(1rem,2vw,1.4rem)}
+.tile-title{font-weight:600}
+.lx-proof h3{font-family:var(--font);font-weight:700}
+.lx-wordmark{font-weight:800;letter-spacing:-.01em}
+h2 .en,.section-head h2 .en{font-family:var(--font);letter-spacing:.02em}
+
+/* ===== 사진 호버: 더 크게, 천천히 확대 ===== */
+.lx-pkg li,.pkg li{overflow:hidden}
+.lx-panel img,.lx-tile img,.tile-img img,.lx-pkg img,.pkg-img,.lx-story img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.lx-story{overflow:hidden}
+.lx-panel:hover img,.lx-tile:hover img,.tile:hover .tile-img img,.lx-pkg li:hover img,.pkg li:hover .pkg-img,
+.lx-panel:focus-visible img,.lx-tile:focus-visible img{transform:scale(1.12)}
+.lx-story:hover img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.lx-panel img,.lx-tile img,.tile-img img,.lx-pkg img,.pkg-img,.lx-story img{transition:none}.lx-panel:hover img,.lx-tile:hover img,.tile:hover .tile-img img,.lx-pkg li:hover img,.pkg li:hover .pkg-img,.lx-story:hover img{transform:none}}
