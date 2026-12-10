@@ -45,3 +45,33 @@
     </article>
   </li>
 {% endmacro %}
+
+{% macro product_tile(p, zones, categories, brands, site, detail=false) %}
+  {%- set d = p.data -%}
+  {%- set cat = categories.items | byId(d.category) -%}
+  {%- set z0 = zones.items | byId(([].concat(d.zone) | first) if d.zone else "") -%}
+  {%- set brand = d.brand | findBrand(brands) -%}
+  {%- set href = d.buy_url or site.channels.store_url -%}
+  <li data-zones="{{ d.zone | join(' ') if d.zone else '' }}" data-cat="{{ d.category }}">
+    <article class="tile">
+      <div class="tile-img">
+        {% if d.image %}<img src="{{ d.image }}" alt="{{ d.image_alt or d.title }}" width="1000" height="1000" loading="lazy" decoding="async">
+        {% else %}<div class="ph ratio-1" role="img" aria-label="사진 준비 중: {{ d.title }}">사진 자리<span>{{ d.title }}</span></div>{% endif %}
+        {% if z0 %}<span class="tile-badge" lang="en">{{ z0.name }}</span>{% endif %}
+      </div>
+      <div class="tile-body">
+        <span class="tile-meta">{% if brand %}{{ brand.data.name }} · {% endif %}{{ cat.name if cat else "" }}</span>
+        <h3 class="tile-title">{{ d.title }}</h3>
+        {% if d.title_en %}<span class="en tile-en" lang="en">{{ d.title_en }}</span>{% endif %}
+        {% if detail %}
+          {% if d.summary %}<p class="card-sum">{{ d.summary }}</p>{% endif %}
+          {% if d.curator_note %}<p class="card-why"><strong>고른 이유</strong> {{ d.curator_note }}</p>{% endif %}
+          {% if d.material or d.care %}<dl class="spec">{% if d.material %}<dt>소재</dt><dd>{{ d.material }}</dd>{% endif %}{% if d.care %}<dt>관리</dt><dd>{{ d.care }}</dd>{% endif %}</dl>{% endif %}
+        {% endif %}
+        <p class="tile-price">{% if d.price %}{{ d.price }}{% else %}<small>가격은 스토어에서 확인</small>{% endif %}</p>
+        {% if href %}<a class="tile-link" href="{{ href }}" rel="noopener" target="_blank">스토어에서 보기<span class="sr-only">: {{ d.title }} (새 창)</span></a>
+        {% else %}<span class="tile-link is-off">스토어 오픈 준비 중</span>{% endif %}
+      </div>
+    </article>
+  </li>
+{% endmacro %}

@@ -28,6 +28,7 @@
 <body>
 {%- import "macros.njk" as m -%}
 <a class="skip" href="#main">본문 바로가기</a>
+<div class="notice">{{ home.notice or (site.definition ~ " · " ~ site.slogan) }}</div>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="/" aria-label="{{ site.brand_name }} {{ site.brand_name_en }} 홈">
@@ -93,6 +94,6 @@
   <a class="btn btn--ghost" href="/tools/">도구 둘러보기</a>
   {% if site.channels.store_url %}{{ m.store_button(site, "스토어 바로가기", "btn") }}{% else %}<a class="btn" href="/gift/">기프트 보기</a>{% endif %}
 </div>
-{% if extraScript %}<script>{{ extraScript | safe }}</script>{% endif %}
+<script src="/assets/js/filter.js" defer></script>
 </body>
 </html>

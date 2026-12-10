@@ -2,18 +2,6 @@
 layout: layouts/base.njk
 pageKey: tools
 permalink: /tools/
-extraScript: |
-  (function(){
-    var chips=document.querySelectorAll('[data-filter]');
-    if(!chips.length) return;
-    function apply(cat){
-      chips.forEach(function(c){c.setAttribute('aria-pressed', c.dataset.filter===cat?'true':'false');});
-      document.querySelectorAll('[data-cat]').forEach(function(li){ li.hidden = cat!=='all' && li.dataset.cat!==cat; });
-      var s=document.getElementById('filter-status'); if(s){ var n=document.querySelectorAll('[data-cat]:not([hidden])').length; s.textContent = n+'개 상품 표시 중'; }
-    }
-    chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.filter); history.replaceState(null,'',c.dataset.filter==='all'?location.pathname:'?cat='+c.dataset.filter);});});
-    var q=new URLSearchParams(location.search).get('cat'); if(q) apply(q);
-  })();
 ---
 {%- import "macros.njk" as m -%}
 <section class="section tiles" style="padding-bottom:36px">
@@ -32,13 +20,14 @@ extraScript: |
     </ul>
   </nav>
   {% if collections.products | length %}
-  <div role="group" aria-label="카테고리 필터" class="chips" style="margin-top:14px">
+  <div role="group" aria-label="카테고리 필터" class="chips" style="margin-top:14px" data-filter-group="cat" data-target="all-products" data-url="yes">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
     {% for c in categories.items %}<button type="button" class="chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
   </div>
-  <p id="filter-status" class="sr-only" aria-live="polite"></p>
+  <p id="all-products-status" class="sr-only" aria-live="polite"></p>
   {% endif %}
 
+  <div id="all-products">
   {% for z in zones.items %}
   {%- set items = collections.products | inZone(z.id) -%}
   <section class="zone-section" id="{{ z.id }}" aria-labelledby="h-{{ z.id }}">
@@ -48,14 +37,15 @@ extraScript: |
       <p>{{ z.description }}</p>
     </header>
     {% if items | length %}
-    <ul class="grid">
-      {% for p in items %}{{ m.product_card(p, zones, categories, collections.brands, site) }}{% endfor %}
+    <ul class="pgrid">
+      {% for p in items %}{{ m.product_tile(p, zones, categories, collections.brands, site, true) }}{% endfor %}
     </ul>
     {% else %}
     <p class="empty">이 존의 상품을 준비하고 있어요.{% if site.channels.store_url %} 지금은 <a href="{{ site.channels.store_url }}" rel="noopener" target="_blank">온라인 스토어</a>에서 확인해 주세요.{% endif %}</p>
     {% endif %}
   </section>
   {% endfor %}
+  </div>
 
   <section class="zone-section" aria-labelledby="cat-all">
     <h2 id="cat-all">10개 카테고리<span class="en" lang="en">10 categories</span></h2>

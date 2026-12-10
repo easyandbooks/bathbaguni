@@ -1,8 +1,17 @@
 {
   "proof": [
-    { "title": "여러 브랜드, 한곳에서", "text": "익숙한 베스트셀러와 새로 발굴한 전문 도구를 한 스토어에서 둘러보고 한 번에 주문해요." },
-    { "title": "같은 기준으로 비교", "text": "브랜드가 달라도 소재, 쓰는 부위, 세척·건조법을 같은 형식으로 안내해요." },
-    { "title": "바스 블루 기프트 박스", "text": "여러 브랜드를 골라 담아도 바스바구니 패키지로 하나의 선물이 돼요." }
+    {
+      "title": "여러 브랜드, 한곳에서",
+      "text": "익숙한 베스트셀러와 새로 발굴한 전문 도구를 한 스토어에서 둘러보고 한 번에 주문해요."
+    },
+    {
+      "title": "같은 기준으로 비교",
+      "text": "브랜드가 달라도 소재, 쓰는 부위, 세척·건조법을 같은 형식으로 안내해요."
+    },
+    {
+      "title": "바스 블루 기프트 박스",
+      "text": "여러 브랜드를 골라 담아도 바스바구니 패키지로 하나의 선물이 돼요."
+    }
   ],
   "zones_title": "오늘은 어디를 씻고 싶나요?",
   "zones_title_en": "Shop by what you want to wash",
@@ -13,5 +22,51 @@
   "gift_title": "선물이 되는 바구니",
   "gift_title_en": "Gift & K-Spa Souvenir",
   "gift_text": "집들이, 자취 시작, 한국 여행 기념품까지. 여러 브랜드 도구를 골라 바스 블루 기프트 박스에 담아 보세요.",
-  "gift_text_en": "Housewarming gifts or a K-spa souvenir from Korea: mix tools from different brands in one Bath Blue gift box."
+  "gift_text_en": "Housewarming gifts or a K-spa souvenir from Korea: mix tools from different brands in one Bath Blue gift box.",
+  "notice": "샤워에 관한 모든 도구를 한곳에서 · K-SPA & SHOWER TOOLS",
+  "hero_image": "/assets/uploads/products/mesh-mitts-hanging.jpg",
+  "hero_image_alt": "욕실 수건걸이에 걸린 다섯 가지 색의 메쉬 바디 장갑",
+  "side_banners": [
+    {
+      "title": "두피까지 시원하게",
+      "sub": "ZONE 03 SCALP",
+      "url": "/tools/#scalp",
+      "image": "/assets/uploads/products/scalp-brushes-hanging.jpg",
+      "image_alt": "수건걸이에 걸린 두피 브러시 4개",
+      "tone": "sky"
+    },
+    {
+      "title": "등은 롱 핸들로",
+      "sub": "ZONE 04 BACK",
+      "url": "/tools/#back",
+      "image": "/assets/uploads/products/back-brushes-hanging.jpg",
+      "image_alt": "욕실 벽에 걸린 롱 핸들 등 브러시 4개",
+      "tone": "cream"
+    }
+  ],
+  "picks_title": "바스바구니가 고른 샤워 도구",
+  "picks_title_en": "Picked by BAthBAGUNI",
+  "feature_cards": [
+    {
+      "title": "바디 스크러버",
+      "en": "Body scrubbers",
+      "url": "/tools/#body",
+      "image": "/assets/uploads/products/silicone-scrubbers-hanging.jpg",
+      "image_alt": "수건걸이에 걸린 실리콘 바디 스크러버 3개"
+    },
+    {
+      "title": "때밀이 · 스크럽 장갑",
+      "en": "K-scrub gloves",
+      "url": "/tools/#travel",
+      "image": "/assets/uploads/products/scrub-gloves-hanging.jpg",
+      "image_alt": "수건걸이에 걸린 여러 색의 스크럽 장갑"
+    },
+    {
+      "title": "풋 케어",
+      "en": "Foot care",
+      "url": "/tools/#foot",
+      "image": "/assets/uploads/products/paw-foot-scrubber.jpg",
+      "image_alt": "발바닥 모양 풋 스크러버 매트"
+    }
+  ]
 }

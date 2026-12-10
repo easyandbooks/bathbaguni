@@ -209,3 +209,112 @@ p{margin:0 0 1em}
 }
 @media (max-width:959px){ .header-cta{display:none} }
 @media (prefers-reduced-motion:no-preference){ .zone,.btn,.chip{transition:background-color .15s,border-color .15s,color .15s} }
+
+/* ───────── 쇼핑몰형 (제품 중심) ───────── */
+body{background:#fff}
+.notice{background:var(--blue);color:#fff;text-align:center;font-size:.82rem;font-weight:700;padding:8px 12px;letter-spacing:.02em}
+.site-header{background:rgba(255,255,255,.97)}
+.section--tight{padding:40px 0}
+.center{text-align:center;margin-top:24px}
+.row-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.row-head h2{margin:0}
+.more{font-weight:700;text-decoration:none;white-space:nowrap;font-size:.95rem}
+
+/* 히어로 배너 */
+.shop-hero{padding:16px 0 8px;background:#fff}
+.shop-hero-grid{display:grid;gap:12px}
+.banner{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--sky);text-decoration:none;color:var(--ink);isolation:isolate}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.banner:hover img{transform:scale(1.03)}
+.banner--main{aspect-ratio:4/5}
+.banner--main .banner-copy{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.banner-copy p{margin:0}
+.banner-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,6.4vw,2.8rem);line-height:1.15;color:var(--blue)}
+.banner-en{font-family:var(--display);color:var(--blue);opacity:.8;font-size:1rem}
+.banner-sub{font-size:.95rem;color:var(--muted);line-height:1.55}
+.banner-copy .btn{align-self:flex-start;margin-top:6px}
+.banner-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.banner--side{aspect-ratio:1/1}
+.banner--side .banner-copy{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.banner--side .banner-title{font-size:1.05rem;line-height:1.25}
+.banner--side .eyebrow{font-size:.64rem}
+.shop-hero .declare{margin:16px 0 0}
+
+/* 원형 존 아이콘 */
+.circles{display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:14px;overflow-x:auto;list-style:none;margin:0 -20px;padding:4px 20px 8px;scrollbar-width:none}
+.circles::-webkit-scrollbar{display:none}
+.circles a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);gap:6px}
+.circle{width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--sky);border:3px solid #fff;box-shadow:0 0 0 2px var(--sky-line);display:block}
+.circles a:hover .circle{box-shadow:0 0 0 3px var(--blue)}
+.circle img{width:100%;height:100%;object-fit:cover}
+.circle-name{font-weight:800;font-size:.8rem;color:var(--blue);letter-spacing:.02em}
+.circle-q{font-size:.74rem;line-height:1.35;color:var(--muted)}
+
+/* 상품 타일 */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px;list-style:none;margin:0;padding:0}
+.tile{display:flex;flex-direction:column;height:100%}
+.tile-img{position:relative;border-radius:18px;overflow:hidden;background:#F4F6FA;aspect-ratio:1/1}
+.tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover .tile-img img{transform:scale(1.04)}
+.tile-badge{position:absolute;left:10px;top:10px;background:var(--blue);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px}
+.tile-body{padding:10px 2px 0;display:flex;flex-direction:column;gap:3px;flex:1}
+.tile-meta{font-size:.76rem;color:var(--muted);font-weight:700}
+.tile-title{font-size:.98rem;line-height:1.4;margin:0;font-weight:700}
+.tile-en{font-size:.78rem}
+.tile-price{margin:4px 0 0;font-weight:800}
+.tile-price small{font-weight:600;color:var(--muted);font-size:.8rem}
+.tile-link{margin-top:auto;padding-top:8px;font-size:.86rem;font-weight:800;text-decoration:none}
+.tile-link.is-off{color:var(--muted);font-weight:600}
+
+/* 큰 카테고리 카드 */
+.features{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.feature{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:4/3;text-decoration:none}
+.feature img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.feature:hover img{transform:scale(1.03)}
+.feature-label{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-weight:800;font-size:1.15rem;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.feature-label .en{color:#F1F4FB;text-shadow:inherit;font-weight:600}
+.feature .arrow{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;text-shadow:none;font-size:1.1rem}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,20,50,.45));pointer-events:none}
+.feature-label{z-index:1}
+
+/* 장점 */
+.proof li{position:relative;background:var(--cream)}
+.proof-no{font-family:var(--display);color:var(--blue);font-size:1.4rem;line-height:1}
+
+/* 기프트 밴드 */
+.gift-grid{display:grid;gap:24px;align-items:center}
+.gift-img{border-radius:24px;aspect-ratio:1/1;object-fit:cover;width:100%;max-width:460px;justify-self:center}
+.btn--line-white{background:transparent;border-color:#fff;color:#fff}
+.btn--line-white:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
+
+/* 스토리 */
+.story{display:grid;gap:24px;align-items:center}
+.logo-big{width:180px;height:180px;border-radius:32px;object-fit:cover;justify-self:center}
+
+@media (min-width:720px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .features{grid-template-columns:repeat(3,1fr)}
+  .features .feature{aspect-ratio:3/4}
+  .circles{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:4px 0}
+  .circle{width:104px;height:104px}
+}
+@media (min-width:960px){
+  .shop-hero-grid{grid-template-columns:1.6fr 1fr;align-items:stretch}
+  .banner--main{aspect-ratio:auto;min-height:560px}
+  .banner--main .banner-copy{left:28px;bottom:28px;right:auto;max-width:460px;padding:26px}
+  .banner-stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .banner--side{aspect-ratio:auto}
+  .pgrid{grid-template-columns:repeat(4,1fr);gap:32px 20px}
+  .gift-grid{grid-template-columns:1.1fr .9fr}
+  .story{grid-template-columns:220px 1fr}
+  .logo-big{width:220px;height:220px}
+  .section--tight{padding:56px 0}
+}
+@media (max-width:539px){ .card{flex-direction:column} .card img,.card .ph{width:100%;aspect-ratio:4/5;border-right:0} }
+@media (prefers-reduced-motion:reduce){ .banner img,.tile-img img,.feature img{transition:none} }
+@media (max-width:959px){
+  .banner--main{aspect-ratio:auto;background:var(--sky)}
+  .banner--main img{aspect-ratio:4/3;height:auto}
+  .banner--main .banner-copy{position:static;background:transparent;border-radius:0;padding:16px 18px 20px}
+  .notice{font-size:.74rem}
+}

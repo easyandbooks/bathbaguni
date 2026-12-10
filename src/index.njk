@@ -4,104 +4,122 @@ pageKey: home
 permalink: /
 ---
 {%- import "macros.njk" as m -%}
-<section class="hero tiles" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
+{%- set picks = collections.products | sort(false, false, "data.order") -%}
+
+<section class="shop-hero" aria-labelledby="hero-title">
+  <div class="wrap shop-hero-grid">
+    <a class="banner banner--main" href="/tools/">
+      <img src="{{ home.hero_image }}" alt="{{ home.hero_image_alt }}" width="1600" height="1200" fetchpriority="high">
+      <div class="banner-copy">
         <span class="eyebrow">{{ site.slogan }}</span>
-        <h1 id="hero-title">{{ site.hero.title }}</h1>
-        <p class="hero-en" lang="en">{{ site.hero.title_en }} {{ site.hero.subtitle_en }}</p>
-        <p class="lead">{{ site.hero.subtitle }}</p>
-        {% include "partials/declare.njk" %}
-        <div class="btn-row">
-          <a class="btn" href="/tools/">샤워 도구 전체보기</a>
-          <a class="btn btn--ghost" href="/tools/#zones">내 고민별 도구 찾기</a>
-          <a class="btn btn--ghost" href="/gift/">기프트 &amp; K-스파 세트</a>
-          {{ m.store_button(site, "온라인 스토어 바로가기", "btn btn--ghost") }}
-        </div>
+        <h1 id="hero-title" class="banner-title">{{ site.hero.title }}</h1>
+        <p class="banner-en" lang="en">{{ site.hero.title_en }}</p>
+        <p class="banner-sub">{{ site.hero.subtitle }}</p>
+        <span class="btn">샤워 도구 전체보기 →</span>
       </div>
-      <div class="hero-visual">
-        {% if site.hero.image %}<img src="{{ site.hero.image }}" alt="{{ site.hero.image_alt }}" width="920" height="920" fetchpriority="high">
-        {% else %}<img src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="920" height="920" fetchpriority="high">{% endif %}
-      </div>
+    </a>
+    <div class="banner-stack">
+      {% for b in home.side_banners %}
+      <a class="banner banner--side banner--{{ b.tone }}" href="{{ b.url }}">
+        <img src="{{ b.image }}" alt="{{ b.image_alt }}" width="1600" height="1200" loading="lazy">
+        <span class="banner-copy"><span class="eyebrow">{{ b.sub }}</span><span class="banner-title display">{{ b.title }}</span></span>
+      </a>
+      {% endfor %}
     </div>
-    <p class="wordmark" aria-hidden="true">{{ site.brand_name_en }}</p>
   </div>
+  <div class="wrap">{% include "partials/declare.njk" %}</div>
 </section>
 
-<section class="section" aria-labelledby="why-title">
+<section class="section section--tight" aria-labelledby="zones-title">
   <div class="wrap">
-    <h2 id="why-title" class="sr-only">바스바구니에서 고르면 좋은 점</h2>
-    <ul class="proof">
-      {% for p in home.proof %}<li><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>{% endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--sky" id="zones" aria-labelledby="zones-title">
-  <div class="wrap">
-    <header class="section-head">
-      <span class="eyebrow">7 ZONES</span>
+    <div class="row-head">
       <h2 id="zones-title">{{ home.zones_title }}<span class="en" lang="en">{{ home.zones_title_en }}</span></h2>
-      <p>부위와 목적에 따라 7개 존으로 나눴어요. 질문을 따라가면 맞는 도구를 찾기 쉬워요.</p>
-    </header>
-    <ul class="zones">
+      <a class="more" href="/tools/">전체보기 →</a>
+    </div>
+    <ul class="circles">
       {% for z in zones.items %}
-      <li>
-        <a class="zone" href="/tools/#{{ z.id }}">
-          {{ m.photo(z.image, z.image_alt, z.name ~ " 존 사진", "ratio-43", 800, 600) }}
-          <span class="zone-body">
-            <span class="zone-code">{{ z.code }}</span>
-            <span class="zone-name" lang="en">{{ z.name }}</span>
-            <span class="zone-q">{{ z.question }}</span>
-            <span class="en" lang="en">{{ z.question_en }}</span>
-            <span class="zone-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-      </li>
+      <li><a href="/tools/#{{ z.id }}">
+        <span class="circle">{% if z.image %}<img src="{{ z.image }}" alt="" width="200" height="200" loading="lazy">{% endif %}</span>
+        <span class="circle-name" lang="en">{{ z.name }}</span>
+        <span class="circle-q">{{ z.question }}</span>
+      </a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="story-title">
+<section class="section section--tight" aria-labelledby="picks-title">
   <div class="wrap">
-    <header class="section-head">
-      <span class="eyebrow">K-BATH, REIMAGINED</span>
-      <h2 id="story-title">{{ home.story_title }}<span class="en" lang="en">{{ home.story_title_en }}</span></h2>
-      <p>{{ home.story }}</p>
-      <p class="en" lang="en">{{ home.story_en }}</p>
-    </header>
-    <h3>바스바구니의 6가지 기준</h3>
-    <ul class="proof" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-      {% for p in pillars.items %}<li><h3>{{ loop.index }}. {{ p.name }} <span class="en" lang="en" style="display:inline">{{ p.name_en }}</span></h3><p>{{ p.summary }}</p></li>{% endfor %}
+    <div class="row-head">
+      <h2 id="picks-title">{{ home.picks_title }}<span class="en" lang="en">{{ home.picks_title_en }}</span></h2>
+      <a class="more" href="/tools/">더 보기 →</a>
+    </div>
+    <div role="group" aria-label="존별로 보기" class="chips" data-filter-group="zones" data-target="picks">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+      {% for z in zones.items %}{% if picks | inZone(z.id) | length %}<button type="button" class="chip" data-filter="{{ z.id }}" aria-pressed="false" lang="en">{{ z.name }}</button>{% endif %}{% endfor %}
+    </div>
+    <p id="picks-status" class="sr-only" aria-live="polite"></p>
+    <ul class="pgrid" id="picks">
+      {% for p in picks %}{{ m.product_tile(p, zones, categories, collections.brands, site) }}{% endfor %}
     </ul>
-    <p style="margin-top:20px"><a href="/about/">브랜드 이야기 더 보기 →</a></p>
+    <p class="center"><a class="btn btn--ghost" href="/tools/">샤워 도구 {{ picks | length }}종 모두 보기</a></p>
   </div>
 </section>
 
-<section class="section section--blue" aria-labelledby="gift-title">
-  <div class="wrap hero-grid">
+<section class="section section--tight" aria-labelledby="feature-title">
+  <div class="wrap">
+    <h2 id="feature-title" class="sr-only">인기 카테고리</h2>
+    <ul class="features">
+      {% for f in home.feature_cards %}
+      <li><a class="feature" href="{{ f.url }}">
+        <img src="{{ f.image }}" alt="{{ f.image_alt }}" width="1000" height="1000" loading="lazy">
+        <span class="feature-label"><span>{{ f.title }}<span class="en" lang="en">{{ f.en }}</span></span><span class="arrow" aria-hidden="true">→</span></span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">바스바구니에서 고르면<span class="en" lang="en">Why BAthBAGUNI</span></h2>
+    <ul class="proof">
+      {% for p in home.proof %}<li><span class="proof-no">0{{ loop.index }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--blue gift-band" aria-labelledby="gift-title">
+  <div class="wrap gift-grid">
     <div>
       <span class="eyebrow" style="color:#D6E1FA">GIFT &amp; K-SPA SOUVENIR</span>
       <h2 id="gift-title">{{ home.gift_title }}<span class="en" lang="en">{{ home.gift_title_en }}</span></h2>
       <p>{{ home.gift_text }}</p>
       <p class="en" lang="en">{{ home.gift_text_en }}</p>
-      <div class="btn-row"><a class="btn btn--white" href="/gift/">기프트 &amp; K-스파 세트 보기</a></div>
+      <div class="btn-row"><a class="btn btn--white" href="/gift/">기프트 &amp; K-스파 세트 보기</a><a class="btn btn--line-white" href="/guide/#seshin">세신 루틴 가이드</a></div>
     </div>
-    {{ m.photo("", "", "바스 블루 기프트 박스 (실제 촬영 사진으로 교체)", "ratio-43") }}
+    <img class="gift-img" src="/assets/uploads/products/scrub-gloves-color.jpg" alt="여러 색의 바디 스크럽 장갑" width="1000" height="1000" loading="lazy">
   </div>
 </section>
 
-<section class="section" aria-labelledby="cat-title">
+<section class="section section--tight" aria-labelledby="story-title">
+  <div class="wrap story">
+    <img class="logo-big" src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="300" height="300" loading="lazy">
+    <div>
+      <span class="eyebrow">K-BATH, REIMAGINED</span>
+      <h2 id="story-title">{{ home.story_title }}<span class="en" lang="en">{{ home.story_title_en }}</span></h2>
+      <p>{{ home.story }}</p>
+      <p class="en" lang="en">{{ home.story_en }}</p>
+      <a href="/about/">브랜드 이야기와 6가지 기준 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight section--sky" aria-labelledby="cat-title">
   <div class="wrap">
-    <header class="section-head">
-      <span class="eyebrow">10 CATEGORIES</span>
-      <h2 id="cat-title">카테고리로 찾기<span class="en" lang="en">Shop by category</span></h2>
-    </header>
+    <h2 id="cat-title">카테고리로 찾기<span class="en" lang="en">Shop by category</span></h2>
     <div class="btn-row">
       {% for c in categories.items %}<a class="chip" href="/tools/?cat={{ c.id }}">{{ c.no }} {{ c.name }}</a>{% endfor %}
     </div>
-    {% if categories.coming_soon %}<p class="caption" style="margin-top:12px">{{ categories.coming_soon }}</p>{% endif %}
   </div>
 </section>
