@@ -452,3 +452,4 @@ h1{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){ .lx-panel img,.lx-tile img{transition:none} }
 .lx-wordmark{font-size:clamp(2.2rem,5vw,3.2rem);white-space:nowrap}
 @media (max-width:600px){.notice{letter-spacing:.04em;font-size:.68rem}}
+.tile-img{aspect-ratio:4/5}

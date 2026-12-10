@@ -55,7 +55,7 @@
   <li data-zones="{{ d.zone | join(' ') if d.zone else '' }}" data-cat="{{ d.category }}">
     <article class="tile">
       <div class="tile-img">
-        {% if d.image %}<img src="{{ d.image }}" alt="{{ d.image_alt or d.title }}" width="1000" height="1000" loading="lazy" decoding="async">
+        {% if d.image %}<img src="{{ d.image }}" alt="{{ d.image_alt or d.title }}" width="800" height="1000" loading="lazy" decoding="async">
         {% else %}<div class="ph ratio-1" role="img" aria-label="사진 준비 중: {{ d.title }}">사진 자리<span>{{ d.title }}</span></div>{% endif %}
         {% if z0 %}<span class="tile-badge" lang="en">{{ z0.name }}</span>{% endif %}
       </div>
