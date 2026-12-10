@@ -72,3 +72,26 @@
     </article>
   </li>
 {% endmacro %}
+
+{# 스마트스토어·인스타그램·블로그 아이콘. 주소가 비어 있으면 아이콘만 보이고 눌리지 않음 #}
+{% macro social_icons(site, cls="") %}
+{%- set ch = site.channels -%}
+<ul class="social {{ cls }}" aria-label="바스바구니 채널">
+  {%- for it in [
+    {k:"smartstore", label:"스마트스토어", url: ch.smartstore_url},
+    {k:"instagram", label:"인스타그램", url: ch.instagram_url},
+    {k:"blog", label:"블로그", url: ch.blog_url}
+  ] %}
+  <li>{% if it.url %}<a href="{{ it.url }}" rel="noopener" target="_blank" aria-label="{{ it.label }} (새 창)" title="{{ it.label }}">{% else %}<span class="is-off" role="img" aria-label="{{ it.label }} (주소 입력 전)" title="{{ it.label }} (주소 입력 전)">{% endif %}
+    {%- if it.k == "smartstore" -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 17v-4.5l4 4.5v-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    {%- elif it.k == "instagram" -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+    {%- else -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4H5.5A1.5 1.5 0 0 1 4 14.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 8.2v4.6h1.9a1.3 1.3 0 0 0 0-2.6H8m1.6 0a1.1 1.1 0 0 0 0-2H8M13.5 8.2v4.6M15.8 11.4a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    {%- endif -%}
+    <span class="social-label">{{ it.label }}</span>
+  {% if it.url %}</a>{% else %}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+{% endmacro %}

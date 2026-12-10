@@ -49,6 +49,7 @@ content:
           - { name: store_label, label: 스토어 버튼 문구, type: string }
           - { name: smartstore_url, label: 스마트스토어 링크, type: string }
           - { name: instagram_url, label: 인스타그램 링크, type: string }
+          - { name: blog_url, label: 블로그 링크, type: string }
       - name: business
         label: 사업자 정보 (푸터)
         type: object

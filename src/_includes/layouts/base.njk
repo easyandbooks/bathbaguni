@@ -34,7 +34,7 @@
     <nav class="nav" aria-label="주요 메뉴">
       {% for n in nav %}<a href="{{ n.url }}"{% if n.key == pageKey %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
     </nav>
-    <div class="header-cta">{{ m.store_button(site, "온라인 스토어", "btn btn--sm") }}</div>
+    <div class="header-cta">{{ m.social_icons(site, "social--header") }}{{ m.store_button(site, "온라인 스토어", "btn btn--sm") }}</div>
   </div>
 </header>
 
@@ -48,13 +48,12 @@
       <div>
         <img class="lx-footer-logo" src="{{ site.logo_mark_light or site.logo }}" alt="{{ site.logo_alt }}" width="771" height="731" loading="lazy">
         <p class="muted-f">{{ site.definition }}</p>
+        {{ m.social_icons(site, "social--footer") }}
       </div>
       <div>
         <h2>고객 안내</h2>
         <ul>
           {% if site.channels.store_url %}<li><a href="{{ site.channels.store_url }}" rel="noopener" target="_blank">{{ site.channels.store_label or "온라인 스토어" }}</a></li>{% endif %}
-          {% if site.channels.smartstore_url and site.channels.smartstore_url != site.channels.store_url %}<li><a href="{{ site.channels.smartstore_url }}" rel="noopener" target="_blank">스마트스토어</a></li>{% endif %}
-          {% if site.channels.instagram_url %}<li><a href="{{ site.channels.instagram_url }}" rel="noopener" target="_blank">인스타그램</a></li>{% endif %}
           {% if site.contact.email %}<li>이메일 <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
           {% if site.contact.phone %}<li>전화 <a href="tel:{{ site.contact.phone | replace(' ', '') | replace('-', '') }}">{{ site.contact.phone }}</a></li>{% endif %}
           {% for n in nav %}{% if n.key != "home" %}<li><a href="{{ n.url }}">{{ n.label }}</a></li>{% endif %}{% endfor %}
