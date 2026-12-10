@@ -33,7 +33,7 @@
           {% if d.care %}<dt>관리</dt><dd>{{ d.care }}</dd>{% endif %}
         </dl>
         {% endif %}
-        <p class="price">{% if d.price %}{{ d.price }}{% else %}<small>가격은 스토어에서 확인</small>{% endif %}</p>
+        <p class="price">{% if d.price %}{{ d.price }}{% else %}<small>스토어에서 상세 스펙·가격 보기</small>{% endif %}</p>
         {%- if d.buy_url -%}
           <a class="btn btn--sm" href="{{ d.buy_url }}" rel="noopener" target="_blank">스토어에서 보기</a>
         {%- else -%}
@@ -58,7 +58,7 @@
         {% if z0 %}<span class="tile-badge">{{ z0.name_ko }}</span>{% endif %}
       </div>
       <div class="tile-body">
-        <span class="tile-meta">{% if brand %}{{ brand.data.name }} · {% endif %}{{ cat.name if cat else "" }}</span>
+        <span class="tile-meta">{% if brand %}{{ brand.data.name }} · {% endif %}{{ d.tag or (cat.name if cat else "") }}</span>
         <h3 class="tile-title">{{ d.title }}</h3>
         
         {% if detail %}
@@ -67,7 +67,7 @@
           {% if d.material or d.care %}<dl class="spec">{% if d.material %}<dt>소재</dt><dd>{{ d.material }}</dd>{% endif %}{% if d.care %}<dt>관리</dt><dd>{{ d.care }}</dd>{% endif %}</dl>{% endif %}
         {% endif %}
         <p class="tile-price">{% if d.price %}{{ d.price }}{% else %}<small>가격은 스토어에서 확인</small>{% endif %}</p>
-        {% if href %}<a class="tile-link" href="{{ href }}" rel="noopener" target="_blank">스토어에서 보기<span class="sr-only">: {{ d.title }} (새 창)</span></a>{% endif %}
+        {% if href %}<a class="tile-link" href="{{ href }}" rel="noopener" target="_blank">온라인 스토어 바로가기 →<span class="sr-only">: {{ d.title }} (새 창)</span></a>{% endif %}
       </div>
     </article>
   </li>

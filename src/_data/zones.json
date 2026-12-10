@@ -9,7 +9,8 @@
       "question_en": "New to BAthBAGUNI? Start here.",
       "description": "바스바구니를 처음 만나는 대표 큐레이션",
       "image": "/assets/uploads/temp/lux-zone-shower-start.jpg",
-      "image_alt": "끈이 달린 흰색 샤워 스펀지 (임시 사진)"
+      "image_alt": "끈이 달린 흰색 샤워 스펀지 (임시 사진)",
+      "tagline": "실패 없는 입문용 베스트셀러부터"
     },
     {
       "id": "body",
@@ -20,7 +21,8 @@
       "question_en": "Which body scrubber suits you?",
       "description": "샤워타월·샤워볼·스크러버 핵심 라인업",
       "image": "/assets/uploads/temp/lux-zone-body.jpg",
-      "image_alt": "팔을 닦는 분홍색 바디 장갑 (임시 사진)"
+      "image_alt": "팔을 닦는 분홍색 바디 장갑 (임시 사진)",
+      "tagline": "내 피부에 딱 맞는 샤워타월·스펀지"
     },
     {
       "id": "scalp",
@@ -31,7 +33,8 @@
       "question_en": "Want a refreshing scalp wash?",
       "description": "두피 마사지 브러시 라인업",
       "image": "/assets/uploads/temp/lux-zone-scalp.jpg",
-      "image_alt": "리넨 위에 놓인 문어 모양 두피 마사지기 (임시 사진)"
+      "image_alt": "리넨 위에 놓인 문어 모양 두피 마사지기 (임시 사진)",
+      "tagline": "손끝 대신 시원하게, 두피 스케일링 브러시"
     },
     {
       "id": "back",
@@ -42,7 +45,8 @@
       "question_en": "Want to wash your back with ease?",
       "description": "길이·강도 비교 큐레이션",
       "image": "/assets/uploads/temp/lux-zone-back.jpg",
-      "image_alt": "롱 핸들 샤워 브러시로 등을 닦는 모습 (임시 사진)"
+      "image_alt": "롱 핸들 샤워 브러시로 등을 닦는 모습 (임시 사진)",
+      "tagline": "손 닿지 않는 등까지, 길이·모양별 바디 브러시"
     },
     {
       "id": "foot",
@@ -53,29 +57,32 @@
       "question_en": "Where to start with foot care?",
       "description": "각질·세정·마사지 3단 풋케어 제안",
       "image": "/assets/uploads/temp/lux-zone-foot.jpg",
-      "image_alt": "침대 위에서 발 관리 중인 모습 (임시 사진)"
+      "image_alt": "침대 위에서 발 관리 중인 모습 (임시 사진)",
+      "tagline": "물기·각질 한 번에, 풋 케어 도구"
     },
     {
       "id": "bathroom",
       "code": "ZONE 06",
       "name": "BATHROOM",
-      "name_ko": "욕실",
+      "name_ko": "욕실 정리",
       "question": "도구를 깨끗하게 말리고 정리하려면?",
       "question_en": "How to keep your tools dry and tidy?",
       "description": "건조·위생·정리 액세서리 라인",
       "image": "/assets/uploads/temp/lux-zone-bathroom.jpg",
-      "image_alt": "손잡이가 달린 욕실 바구니 (임시 사진)"
+      "image_alt": "손잡이가 달린 욕실 바구니 (임시 사진)",
+      "tagline": "물빠짐과 건조까지, 위생적인 욕실 거치대"
     },
     {
       "id": "travel",
       "code": "ZONE 07",
       "name": "TRAVEL",
-      "name_ko": "여행",
+      "name_ko": "여행 · K-스파",
       "question": "여행 가방에, 한국 기념품으로?",
       "question_en": "For your trip, or a souvenir from Korea?",
       "description": "여행 키트 + K-스파 기념품 패키지",
       "image": "/assets/uploads/temp/lux-zone-travel.jpg",
-      "image_alt": "줄무늬 수건과 헤어밴드, 파우치로 꾸린 목욕 키트 (임시 사진)"
+      "image_alt": "줄무늬 수건과 헤어밴드, 파우치로 꾸린 목욕 키트 (임시 사진)",
+      "tagline": "휴대용 샤워 키트와 한국 세신 기프트"
     }
   ]
 }

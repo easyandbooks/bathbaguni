@@ -534,3 +534,7 @@ h2 .en,.section-head h2 .en{font-family:var(--font);letter-spacing:.02em}
 .lx-panel:focus-visible img,.lx-tile:focus-visible img{transform:scale(1.12)}
 .lx-story:hover img{transform:scale(1.06)}
 @media (prefers-reduced-motion:reduce){.lx-panel img,.lx-tile img,.tile-img img,.lx-pkg img,.pkg-img,.lx-story img{transition:none}.lx-panel:hover img,.lx-tile:hover img,.tile:hover .tile-img img,.lx-pkg li:hover img,.pkg li:hover .pkg-img,.lx-story:hover img{transform:none}}
+.lx-lead{text-align:center;color:var(--muted);margin:-16px auto 28px;max-width:560px;padding:0 16px;font-size:.95rem}
+.lx-label-all{font-size:clamp(1rem,1.8vw,1.3rem)!important;padding:0 10px}
+.lx-edit .lx-label-en{font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.3;padding:0 8px}
+.lx-edit .lx-label-ko{font-size:.82rem;padding:0 12px}

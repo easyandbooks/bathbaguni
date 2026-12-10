@@ -144,6 +144,7 @@ content:
             - { value: entry, label: 엔트리 }
             - { value: core, label: 코어 }
             - { value: premium, label: 프리미엄 }
+      - { name: tag, label: "상품 카드 서브 태그 (비우면 카테고리 표시)", type: string }
       - { name: summary, label: "사용 부위/목적 (한 줄 설명)", type: string }
       - { name: summary_en, label: "한 줄 설명 (영문) - 영문몰용, 지금은 표시 안 됨", type: string }
       - { name: material, label: 소재, type: string }
@@ -247,6 +248,7 @@ content:
           - { name: code, label: 번호, type: string }
           - { name: name, label: 존 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: name_ko, label: 존 이름 (한글), type: string }
+          - { name: tagline, label: 홈 존 카드 한 줄 문구, type: string }
           - { name: question, label: 질문형 헤드라인, type: string }
           - { name: question_en, label: 질문형 헤드라인 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: description, label: 설명, type: string }
@@ -380,7 +382,16 @@ content:
           - { name: image, label: 사진, type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
       - { name: package_note, label: 패키지 시안 안내 문구, type: string }
+      - { name: zones_sub, label: 부위별 탐색 섹션 서브 카피, type: string }
+      - { name: all_tile_title, label: 전체 보기 카드 문구, type: string }
       - { name: picks_title, label: 추천 상품 섹션 제목, type: string }
+      - { name: picks_sub, label: 추천 상품 섹션 서브 카피, type: string }
+      - { name: edit_sub, label: 샤워 노트 섹션 서브 카피, type: string }
+      - { name: package_kicker, label: 블루 패키지 섹션 작은 글씨, type: string }
+      - { name: package_cta, label: 블루 패키지 섹션 버튼 문구, type: string }
+      - { name: story_kicker, label: 브랜드 이야기 작은 글씨, type: string }
+      - { name: story_cta, label: 브랜드 이야기 버튼 문구, type: string }
+      - { name: cats_title, label: 카테고리 섹션 제목, type: string }
       - { name: picks_title_en, label: 추천 상품 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: edit_title, label: 에디트 섹션 제목, type: string }
       - { name: edit_title_en, label: 에디트 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }

@@ -31,15 +31,16 @@ permalink: /
 <section class="lx-section" aria-labelledby="zones-title">
   <div class="wrap-wide">
     <h2 id="zones-title" class="lx-h2">{{ home.zones_title }}</h2>
+    {% if home.zones_sub %}<p class="lx-lead">{{ home.zones_sub }}</p>{% endif %}
     <ul class="lx-tiles">
       {% for z in zones.items %}
       <li><a class="lx-tile" href="/tools/#{{ z.id }}">
         {% if z.image %}<img src="{{ z.image }}" alt="{{ z.image_alt }}" width="800" height="1000" loading="lazy">{% endif %}
-        <span class="lx-label"><span class="lx-label-en">{{ z.name_ko }}</span><span class="lx-label-ko">{{ z.question }}</span></span>
+        <span class="lx-label"><span class="lx-label-en">{{ z.name_ko }}</span><span class="lx-label-ko">{{ z.tagline or z.question }}</span></span>
       </a></li>
       {% endfor %}
       <li><a class="lx-tile lx-tile--all" href="/tools/">
-        <span class="lx-label"><span class="lx-label-en">전체 보기</span><span class="lx-label-ko">샤워 도구 {{ picks | length }}종</span></span>
+        <span class="lx-label"><span class="lx-label-en lx-label-all">{{ home.all_tile_title or "전체 보기" }}</span><span class="lx-label-ko">샤워 도구 {{ picks | length }}종</span></span>
       </a></li>
     </ul>
   </div>
@@ -49,6 +50,7 @@ permalink: /
 <section class="lx-section" aria-labelledby="picks-title">
   <div class="wrap-wide">
     <h2 id="picks-title" class="lx-h2">{{ home.picks_title }}</h2>
+    {% if home.picks_sub %}<p class="lx-lead">{{ home.picks_sub }}</p>{% endif %}
     <div role="group" aria-label="존별로 보기" class="lx-filter" data-filter-group="zones" data-target="picks">
       <button type="button" data-filter="all" aria-pressed="true">전체</button>
       {% for z in zones.items %}{% if picks | inZone(z.id) | length %}<button type="button" data-filter="{{ z.id }}" aria-pressed="false">{{ z.name_ko }}</button>{% endif %}{% endfor %}
@@ -65,6 +67,7 @@ permalink: /
 <section class="lx-section" aria-labelledby="edit-title">
   <div class="wrap-wide">
     <h2 id="edit-title" class="lx-h2">{{ home.edit_title }}</h2>
+    {% if home.edit_sub %}<p class="lx-lead">{{ home.edit_sub }}</p>{% endif %}
     <ul class="lx-edit">
       {% for c in home.edit_cards %}
       <li><a class="lx-tile lx-tile--edit" href="{{ c.url }}">
@@ -81,10 +84,10 @@ permalink: /
   <div class="wrap-wide lx-blue-grid">
     <div class="lx-blue-copy">
       <img class="lx-blue-logo" src="{{ site.logo_mark_light or site.logo }}" alt="" width="771" height="731" loading="lazy">
-      <p class="lx-kicker">선물 · 한국 목욕 기념품</p>
+      <p class="lx-kicker">{{ home.package_kicker }}</p>
       <h2 id="pkg-title" class="lx-h2">{{ home.package_title }}</h2>
       <p>{{ home.package_text }}</p>
-      <a class="lx-link" href="/gift/">기프트 · 패키지 보기</a>
+      <a class="lx-link" href="/gift/">{{ home.package_cta }}</a>
     </div>
     <ul class="lx-pkg">
       {% for p in home.package_images %}<li><img src="{{ p.image }}" alt="{{ p.image_alt }}" width="900" height="900" loading="lazy"></li>{% endfor %}
@@ -107,17 +110,17 @@ permalink: /
 <section class="lx-story" aria-labelledby="story-title">
   {% if home.story_image %}<img src="{{ home.story_image }}" alt="{{ home.story_image_alt }}" width="1200" height="525" loading="lazy">{% endif %}
   <div class="lx-story-copy">
-    <p class="lx-kicker">브랜드 이야기</p>
+    <p class="lx-kicker">{{ home.story_kicker }}</p>
     <h2 id="story-title" class="lx-h2">{{ home.story_title }}</h2>
     <p>{{ home.story }}</p>
-    <a class="lx-link" href="/about/">브랜드 이야기 보기</a>
+    <a class="lx-link" href="/about/">{{ home.story_cta }}</a>
   </div>
 </section>
 
 {# 8. 카테고리 #}
 <section class="lx-section" aria-labelledby="cat-title">
   <div class="wrap">
-    <h2 id="cat-title" class="lx-h2">카테고리</h2>
+    <h2 id="cat-title" class="lx-h2">{{ home.cats_title }}</h2>
     <ul class="lx-cats">
       {% for c in categories.items %}<li><a href="/tools/?cat={{ c.id }}">{{ c.name }}</a></li>{% endfor %}
     </ul>
