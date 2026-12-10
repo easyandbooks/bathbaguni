@@ -45,7 +45,7 @@ content:
         label: 온라인 채널
         type: object
         fields:
-          - { name: store_url, label: 대표 온라인 스토어 링크, type: string }
+          - { name: store_url, label: 바스바구니 스토어 링크 (유일한 공식 판매처), type: string }
           - { name: store_label, label: 스토어 버튼 문구, type: string }
           - { name: smartstore_url, label: 스마트스토어 링크, type: string }
           - { name: instagram_url, label: 인스타그램 링크, type: string }
@@ -106,7 +106,6 @@ content:
           label: "{name}"
       - { name: curator_note, label: 바스바구니가 고른 이유 (한 줄), type: string }
       - { name: curator_note_en, label: 고른 이유 (영문), type: string }
-      - { name: sponsored, label: "광고·협찬 상품 ('광고' 표시)", type: boolean, default: false }
       - name: zone
         label: 사용 목적 존
         type: select
@@ -159,7 +158,7 @@ content:
         options:
           values: [브랜드 권장, 바스바구니 기준]
       - { name: price, label: "가격 (비워두면 '스토어에서 확인' 표시)", type: string }
-      - { name: buy_url, label: 구매 링크, type: string }
+      - { name: buy_url, label: "바스바구니 스토어 상품 링크", type: string }
       - { name: image, label: 상품 사진, type: image }
       - { name: image_alt, label: 사진 설명(대체 텍스트), type: string }
       - { name: order, label: 정렬 순서 (작을수록 앞), type: number }
