@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+eleventyComputed:
+  pageTitle: "{{ pages.home.title }}"
+  pageDescription: "{{ pages.home.description }}"
+---
+{# 2단계 임시 화면: 데이터 연결 확인용. 3단계에서 실제 홈 디자인으로 교체합니다. #}
+<main>
+  <img src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="160" height="160">
+  <h1>{{ site.hero.title }}</h1>
+  <p lang="en">{{ site.hero.title_en }}</p>
+  <p>{{ site.intro }}</p>
+  <h2>7개 사용 목적 존</h2>
+  <ul>{% for z in zones.items %}<li>{{ z.code }} {{ z.name }} — {{ z.question }}</li>{% endfor %}</ul>
+  <h2>10개 카테고리</h2>
+  <ul>{% for c in categories.items %}<li>{{ c.no }}. {{ c.name }} ({{ c.examples }})</li>{% endfor %}</ul>
+  <p>공개 상품 {{ collections.products | length }}개 · 기프트 세트 {{ collections.gifts | length }}개</p>
+</main>

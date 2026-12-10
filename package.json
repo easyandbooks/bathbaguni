@@ -1,0 +1,13 @@
+{
+  "name": "bathbaguni-site",
+  "private": true,
+  "type": "module",
+  "description": "바스바구니(BAthBAGUNI) 공식 홈페이지 - Eleventy + Pages CMS + Netlify",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

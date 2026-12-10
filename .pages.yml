@@ -1,0 +1,308 @@
+# Pages CMS 설정 파일 (https://app.pagescms.org 에서 GitHub로 로그인하면 아래 메뉴가 보입니다)
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+
+content:
+  # ───────── 1. 브랜드 기본 정보 (사이트 전체에 한 번에 반영) ─────────
+  - name: site
+    label: 브랜드 기본 정보 · 연락처
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: brand_name, label: 브랜드명(한글), type: string, required: true }
+      - { name: brand_name_en, label: 영문 표기, type: string, required: true }
+      - { name: slogan, label: 서브 슬로건, type: string }
+      - { name: definition, label: 브랜드 정의 문장, type: string }
+      - { name: definition_en, label: 브랜드 정의 (영문), type: string }
+      - { name: tagline, label: 브랜드 카피, type: string }
+      - { name: tagline_en, label: 브랜드 카피 (영문), type: string }
+      - { name: intro, label: 브랜드 소개 문단 (모든 페이지 상단 선언 문장), type: text }
+      - { name: intro_en, label: 브랜드 소개 문단 (영문), type: text }
+      - name: hero
+        label: 홈 첫 화면
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: subtitle, label: 보조 문구, type: text }
+          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: subtitle_en, label: 보조 문구 (영문), type: string }
+          - { name: image, label: 대표 이미지, type: image }
+          - { name: image_alt, label: 대표 이미지 설명(대체 텍스트), type: string }
+      - name: site_url
+        label: 사이트 주소(도메인) — 예) https://내도메인.com  비워두면 Netlify 주소 사용
+        type: string
+      - name: contact
+        label: 연락처
+        type: object
+        fields:
+          - { name: email, label: 고객 문의 이메일, type: string }
+          - { name: phone, label: 고객 문의 전화, type: string }
+          - { name: partner_email, label: 파트너 문의(입점·팝업) 이메일, type: string }
+          - { name: partner_phone, label: 파트너 문의 전화, type: string }
+          - { name: partner_form_url, label: 파트너 문의 폼 링크(선택), type: string }
+      - name: channels
+        label: 온라인 채널
+        type: object
+        fields:
+          - { name: store_url, label: 대표 온라인 스토어 링크, type: string }
+          - { name: store_label, label: 스토어 버튼 문구, type: string }
+          - { name: smartstore_url, label: 스마트스토어 링크, type: string }
+          - { name: instagram_url, label: 인스타그램 링크, type: string }
+      - name: business
+        label: 사업자 정보 (푸터)
+        type: object
+        fields:
+          - { name: show_in_footer, label: 푸터에 표시, type: boolean }
+          - { name: company_name, label: 상호, type: string }
+          - { name: representative, label: 대표자, type: string }
+          - { name: business_number, label: 사업자등록번호, type: string }
+          - { name: mail_order_number, label: 통신판매업 신고번호, type: string }
+          - { name: address, label: 사업장 주소, type: string }
+      - { name: logo, label: 로고 이미지, type: image }
+      - { name: logo_alt, label: 로고 설명(대체 텍스트), type: string }
+
+  # ───────── 2. 상품 (7개 존 × 10개 카테고리) ─────────
+  - name: products
+    label: 상품
+    type: collection
+    path: src/products
+    filename: "{primary}.md"
+    view:
+      fields: [title, zone, category, published]
+      primary: title
+    fields:
+      - { name: published, label: 사이트에 공개, type: boolean, default: false }
+      - { name: title, label: 상품명, type: string, required: true }
+      - { name: title_en, label: 상품명 (영문), type: string }
+      - name: zone
+        label: 사용 목적 존
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: shower-start, label: "ZONE 01 SHOWER START" }
+            - { value: body, label: "ZONE 02 BODY" }
+            - { value: scalp, label: "ZONE 03 SCALP" }
+            - { value: back, label: "ZONE 04 BACK" }
+            - { value: foot, label: "ZONE 05 FOOT" }
+            - { value: bathroom, label: "ZONE 06 BATHROOM" }
+            - { value: travel, label: "ZONE 07 TRAVEL" }
+      - name: category
+        label: 카테고리
+        type: select
+        options:
+          values:
+            - { value: shower-cleansing, label: "01 샤워 세정 도구" }
+            - { value: brush, label: "02 브러시" }
+            - { value: massage, label: "03 마사지" }
+            - { value: k-scrub, label: "04 때밀이" }
+            - { value: bath-accessory, label: "05 욕실 액세서리" }
+            - { value: shower-accessory, label: "06 샤워 액세서리" }
+            - { value: travel, label: "07 여행" }
+            - { value: kids, label: "08 키즈" }
+            - { value: premium, label: "09 프리미엄" }
+            - { value: eco, label: "10 친환경" }
+      - name: price_tier
+        label: 가격 존
+        type: select
+        options:
+          values:
+            - { value: entry, label: 엔트리 }
+            - { value: core, label: 코어 }
+            - { value: premium, label: 프리미엄 }
+      - { name: summary, label: "사용 부위/목적 (한 줄 설명)", type: string }
+      - { name: summary_en, label: "한 줄 설명 (영문)", type: string }
+      - name: intensity
+        label: 자극 강도 (1 부드러움 ~ 5 강함, 모르면 비워두기)
+        type: select
+        options:
+          values: ["1", "2", "3", "4", "5"]
+      - { name: material, label: 소재, type: string }
+      - { name: care, label: 세척·건조법, type: text }
+      - { name: replace_cycle, label: 권장 교체주기, type: string }
+      - { name: price, label: "가격 (비워두면 '스토어에서 확인' 표시)", type: string }
+      - { name: buy_url, label: 구매 링크, type: string }
+      - { name: image, label: 상품 사진, type: image }
+      - { name: image_alt, label: 사진 설명(대체 텍스트), type: string }
+      - { name: order, label: 정렬 순서 (작을수록 앞), type: number }
+      - { name: body, label: 상세 설명, type: rich-text }
+
+  # ───────── 3. 기프트 세트 ─────────
+  - name: gifts
+    label: 기프트 · K-스파 세트
+    type: collection
+    path: src/gifts
+    filename: "{primary}.md"
+    view:
+      fields: [title, occasion, published]
+      primary: title
+    fields:
+      - { name: published, label: 사이트에 공개, type: boolean, default: false }
+      - { name: title, label: 세트명, type: string, required: true }
+      - { name: title_en, label: 세트명 (영문), type: string }
+      - name: occasion
+        label: 추천 상황
+        type: select
+        options:
+          multiple: true
+          values: [집들이, 자취 시작, 생일, 일상 선물, 외국인 친구, 한국 여행 기념품, 단체 선물]
+      - { name: items, label: 구성품, type: string, list: true }
+      - { name: package, label: 패키지 설명, type: text }
+      - { name: languages, label: 패키지 표기 언어 (확인된 것만), type: string }
+      - { name: price, label: "가격 (비워두면 '스토어에서 확인')", type: string }
+      - { name: buy_url, label: 구매 링크, type: string }
+      - { name: inquiry_url, label: 단체 선물 문의 링크, type: string }
+      - { name: image, label: 세트 사진, type: image }
+      - { name: image_alt, label: 사진 설명(대체 텍스트), type: string }
+      - { name: order, label: 정렬 순서, type: number }
+      - { name: body, label: 상세 설명, type: rich-text }
+
+  # ───────── 4. 가이드 · 브랜드 소식 ─────────
+  - name: guides
+    label: 가이드 · 브랜드 소식
+    type: collection
+    path: src/guides
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, type, date, published]
+      primary: title
+    fields:
+      - { name: published, label: 사이트에 공개, type: boolean, default: false }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: title_en, label: 제목 (영문), type: string }
+      - name: type
+        label: 종류
+        type: select
+        options:
+          values: [사용 가이드, 위생 관리, K-스파 루틴, 브랜드 소식]
+      - { name: date, label: 날짜, type: date }
+      - { name: summary, label: 요약 (한두 문장), type: text }
+      - { name: summary_en, label: 영문 요약, type: text }
+      - { name: image, label: 대표 사진, type: image }
+      - { name: image_alt, label: 사진 설명(대체 텍스트), type: string }
+      - { name: body, label: 본문, type: rich-text }
+
+  # ───────── 5. 자주 묻는 질문 ─────────
+  - name: faq
+    label: 자주 묻는 질문 (FAQ)
+    type: file
+    path: src/_data/faq.json
+    fields:
+      - name: items
+        label: 질문 목록
+        type: object
+        list: true
+        fields:
+          - { name: published, label: 사이트에 공개, type: boolean }
+          - name: group
+            label: 분류
+            type: select
+            options:
+              values: [브랜드 소개, 구매처 및 배송, 부위별 도구 추천, 소재 · 위생 · 교체주기, 선물 · 외국인 기념품]
+          - { name: question, label: 질문, type: string }
+          - { name: answer, label: 답변 (확인된 사실만), type: text }
+          - { name: question_en, label: 질문 (영문), type: string }
+          - { name: answer_en, label: 답변 (영문), type: text }
+
+  # ───────── 6. 존 · 카테고리 · 브랜드 가치 · 페이지 검색 정보 ─────────
+  - name: zones
+    label: 7개 사용 목적 존
+    type: file
+    path: src/_data/zones.json
+    fields:
+      - name: items
+        label: 존 목록
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (영문, 바꾸지 마세요)", type: string }
+          - { name: code, label: 번호, type: string }
+          - { name: name, label: 존 이름 (영문), type: string }
+          - { name: name_ko, label: 존 이름 (한글), type: string }
+          - { name: question, label: 질문형 헤드라인, type: string }
+          - { name: question_en, label: 질문형 헤드라인 (영문), type: string }
+          - { name: description, label: 설명, type: string }
+          - { name: image, label: 사진, type: image }
+          - { name: image_alt, label: 사진 설명, type: string }
+
+  - name: categories
+    label: 10개 카테고리
+    type: file
+    path: src/_data/categories.json
+    fields:
+      - name: items
+        label: 카테고리 목록
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (영문, 바꾸지 마세요)", type: string }
+          - { name: no, label: 번호, type: string }
+          - { name: name, label: 이름, type: string }
+          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: examples, label: 대표 품목, type: string }
+      - { name: coming_soon, label: 확장 예정 라인, type: string }
+
+  - name: pillars
+    label: 브랜드 6대 가치 · 가격 존
+    type: file
+    path: src/_data/pillars.json
+    fields:
+      - name: items
+        label: 6대 가치
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 이름, type: string }
+          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: summary, label: 설명, type: string }
+      - name: price_tiers
+        label: 가격 존
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (바꾸지 마세요)", type: string }
+          - { name: name, label: 이름, type: string }
+          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: summary, label: 설명, type: string }
+
+  - name: pages
+    label: 페이지별 검색 제목 · 설명 (SEO)
+    type: file
+    path: src/_data/pages.json
+    fields:
+      - name: home
+        label: 홈
+        type: object
+        fields:
+          - { name: path, label: "주소 (바꾸지 마세요)", type: string }
+          - { name: title, label: 검색 결과 제목, type: string }
+          - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }
+      - name: tools
+        label: 샤워 도구 전체보기
+        type: object
+        fields:
+          - { name: path, label: "주소 (바꾸지 마세요)", type: string }
+          - { name: title, label: 검색 결과 제목, type: string }
+          - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }
+      - name: guide
+        label: 샤워 루틴 & 사용 가이드
+        type: object
+        fields:
+          - { name: path, label: "주소 (바꾸지 마세요)", type: string }
+          - { name: title, label: 검색 결과 제목, type: string }
+          - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }
+      - name: gift
+        label: "기프트 · K-스파 기념품"
+        type: object
+        fields:
+          - { name: path, label: "주소 (바꾸지 마세요)", type: string }
+          - { name: title, label: 검색 결과 제목, type: string }
+          - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }
+      - name: about
+        label: "브랜드 스토리 · FAQ"
+        type: object
+        fields:
+          - { name: path, label: "주소 (바꾸지 마세요)", type: string }
+          - { name: title, label: 검색 결과 제목, type: string }
+          - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }

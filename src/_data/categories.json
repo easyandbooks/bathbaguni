@@ -1,0 +1,15 @@
+{
+  "items": [
+    { "id": "shower-cleansing", "no": "01", "name": "샤워 세정 도구", "name_en": "Shower Cleansing", "examples": "샤워타월, 샤워볼, 스크러버" },
+    { "id": "brush", "no": "02", "name": "브러시", "name_en": "Brushes", "examples": "바디·등·풋 브러시" },
+    { "id": "massage", "no": "03", "name": "마사지", "name_en": "Massage", "examples": "두피 브러시, 바디 마사지 도구" },
+    { "id": "k-scrub", "no": "04", "name": "때밀이", "name_en": "K-Scrub (Seshin)", "examples": "때밀이 타월, 장갑, 브러시" },
+    { "id": "bath-accessory", "no": "05", "name": "욕실 액세서리", "name_en": "Bathroom Accessories", "examples": "비누받침, 거치대, 정리용품" },
+    { "id": "shower-accessory", "no": "06", "name": "샤워 액세서리", "name_en": "Shower Accessories", "examples": "샤워기 관련, 필터" },
+    { "id": "travel", "no": "07", "name": "여행", "name_en": "Travel", "examples": "휴대용 샤워도구, 여행 키트" },
+    { "id": "kids", "no": "08", "name": "키즈", "name_en": "Kids", "examples": "어린이용 목욕도구" },
+    { "id": "premium", "no": "09", "name": "프리미엄", "name_en": "Premium", "examples": "고급 소재·디자인 제품" },
+    { "id": "eco", "no": "10", "name": "친환경", "name_en": "Eco-friendly", "examples": "재사용·친환경 소재 제품" }
+  ],
+  "coming_soon": "반려동물 목욕용품 (확장 예정)"
+}

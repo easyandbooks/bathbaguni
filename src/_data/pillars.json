@@ -1,0 +1,15 @@
+{
+  "items": [
+    { "name": "전문성", "name_en": "Expertise", "summary": "부위별 사인 시스템과 How-to-Use 가이드" },
+    { "name": "선택의 재미", "name_en": "Joy of Choice", "summary": "목적별 질문형 큐레이션과 비교 제안" },
+    { "name": "체험", "name_en": "Experience", "summary": "촉감과 사용감을 이해하는 직관적 제품 안내" },
+    { "name": "위생", "name_en": "Hygiene", "summary": "교체주기 표기와 건조·관리 제품군" },
+    { "name": "디자인", "name_en": "Design", "summary": "기념품 패키지와 굿즈 라인" },
+    { "name": "합리적 가격", "name_en": "Tiered Pricing", "summary": "엔트리 – 코어 – 프리미엄 3단 가격 존" }
+  ],
+  "price_tiers": [
+    { "id": "entry", "name": "엔트리", "name_en": "Entry", "summary": "부담 없는 첫 구매·소모품" },
+    { "id": "core", "name": "코어", "name_en": "Core", "summary": "브랜드 대표 도구 라인" },
+    { "id": "premium", "name": "프리미엄", "name_en": "Premium", "summary": "선물·기념품·디자인" }
+  ]
+}
