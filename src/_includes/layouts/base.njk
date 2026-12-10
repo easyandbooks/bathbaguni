@@ -32,8 +32,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="/" aria-label="{{ site.brand_name }} {{ site.brand_name_en }} 홈">
-      <img src="{{ site.logo }}" alt="" width="40" height="40">
-      <span>{{ site.brand_name }}<small>{{ site.slogan }}</small></span>
+      <img src="{{ site.logo_mark or site.logo }}" alt="" width="771" height="731">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       {% for n in nav %}<a href="{{ n.url }}"{% if n.key == pageKey %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
@@ -50,8 +49,8 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
+        <img class="lx-footer-logo" src="{{ site.logo_mark_light or site.logo }}" alt="{{ site.logo_alt }}" width="771" height="731" loading="lazy">
         <p class="lx-wordmark" lang="en">{{ site.brand_name_en }}</p>
-        <p class="lx-wordmark-ko">{{ site.brand_name }}</p>
         <p class="muted-f">{{ site.slogan }} · {{ site.definition }}</p>
         <p class="muted-f" lang="en">{{ site.definition_en }}</p>
       </div>

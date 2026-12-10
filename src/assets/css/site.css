@@ -453,3 +453,60 @@ h1{color:var(--ink)}
 .lx-wordmark{font-size:clamp(2.2rem,5vw,3.2rem);white-space:nowrap}
 @media (max-width:600px){.notice{letter-spacing:.04em;font-size:.68rem}}
 .tile-img{aspect-ratio:4/5}
+
+/* ===== 바스 블루 아이덴티티 (로고 색 #2C4FA1) ===== */
+:root{--blue:#2C4FA1;--blue-deep:#213C7D;--blue-soft:#E9EEF8}
+.notice{background:var(--blue)}
+.site-header .wrap{min-height:78px}
+.logo img{width:auto;height:64px;border-radius:0;object-fit:contain}
+.btn{background:var(--blue);border-color:var(--blue)}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn--ghost{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn--ghost:hover{background:var(--blue);color:#fff}
+.nav a[aria-current="page"],.nav a:hover{color:var(--blue)}
+.lx-kicker,.lx-h2-en{color:var(--blue)}
+.lx-link{color:var(--blue)}
+.lx-filter button[aria-pressed="true"]{color:var(--blue)}
+.tile-badge{color:var(--blue)}
+.tile-link{color:var(--blue)}
+.lx-biglogo{width:min(300px,64vw);height:auto;margin:0 auto 28px}
+.lx-intro{padding-top:64px}
+.lx-label-en{letter-spacing:.06em}
+.lx-proof-wrap{background:var(--blue-soft);border:0}
+.lx-cats a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* 블루 패키지 밴드 */
+.lx-blue{background:var(--blue);color:#FFFCF8;padding:64px 0;margin-top:24px}
+.lx-blue-grid{display:grid;gap:28px;align-items:center}
+.lx-blue-copy{text-align:center;max-width:480px;margin:0 auto;padding:0 12px}
+.lx-blue .lx-kicker,.lx-blue .lx-h2-en,.lx-blue .lx-link{color:#FFFCF8}
+.lx-blue .lx-h2{color:#FFFCF8}
+.lx-blue-en{opacity:.8;font-size:.92rem}
+.lx-blue-logo{width:140px;height:auto;margin:0 auto 18px}
+.lx-pkg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lx-pkg img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.lx-blue-note{grid-column:1/-1;text-align:center;font-size:.78rem;opacity:.8;margin:0}
+
+/* 푸터: 바스 블루 */
+.site-footer{background:var(--blue);color:#FFFCF8;border-top:0}
+.site-footer a,.site-footer h2,.muted-f,.biz{color:#FFFCF8}
+.muted-f,.biz{opacity:.85}
+.biz{border-top-color:rgba(255,252,248,.3)}
+.partner{border-color:rgba(255,252,248,.4)}
+.site-footer .btn--white{border-color:#FFFCF8;color:#FFFCF8}
+.lx-footer-logo{width:180px;height:auto;margin:0 auto 10px}
+.lx-wordmark{font-size:clamp(1.8rem,4vw,2.4rem)}
+
+/* 기프트 페이지 패키지 사진 */
+.pkg-img{width:100%;aspect-ratio:1/1;object-fit:cover}
+
+@media (min-width:768px){
+  .lx-blue{padding:88px 0}
+  .lx-blue-grid{grid-template-columns:1fr 1.4fr}
+  .lx-pkg{gap:10px}
+}
+@media (max-width:767px){ .logo img{height:52px} .site-header .wrap{min-height:64px} }
+.logo img{height:72px}@media (max-width:767px){.logo img{height:56px}}
+:root{--radius:0;--radius-sm:0}
+.section--sky{background:var(--blue-soft)}
+.section-head h2 .en,h2 .en{color:var(--blue);font-family:var(--serif-en);letter-spacing:.06em}

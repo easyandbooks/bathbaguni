@@ -19,6 +19,7 @@ permalink: /
 {# 2. 소개 #}
 <section class="lx-intro" aria-labelledby="hero-title">
   <div class="wrap lx-narrow">
+    <img class="lx-biglogo" src="{{ site.logo_mark or site.logo }}" alt="{{ site.logo_alt }}" width="771" height="731">
     <p class="lx-kicker" lang="en">{{ site.slogan }}</p>
     <h1 id="hero-title" class="lx-h1">{{ site.hero.title }}</h1>
     <p class="lx-sub" lang="en">{{ site.hero.title_en }} {{ site.hero.subtitle_en }}</p>
@@ -72,6 +73,24 @@ permalink: /
       </a></li>
       {% endfor %}
     </ul>
+  </div>
+</section>
+
+{# 5-1. 바스 블루 패키지 #}
+<section class="lx-blue" aria-labelledby="pkg-title">
+  <div class="wrap-wide lx-blue-grid">
+    <div class="lx-blue-copy">
+      <img class="lx-blue-logo" src="{{ site.logo_mark_light or site.logo }}" alt="" width="771" height="731" loading="lazy">
+      <p class="lx-kicker" lang="en">GIFT &amp; K-SPA SOUVENIR</p>
+      <h2 id="pkg-title" class="lx-h2">{{ home.package_title }}<span class="lx-h2-en" lang="en">{{ home.package_title_en }}</span></h2>
+      <p>{{ home.package_text }}</p>
+      <p lang="en" class="lx-blue-en">{{ home.package_text_en }}</p>
+      <a class="lx-link" href="/gift/">기프트 · 패키지 보기</a>
+    </div>
+    <ul class="lx-pkg">
+      {% for p in home.package_images %}<li><img src="{{ p.image }}" alt="{{ p.image_alt }}" width="900" height="900" loading="lazy"></li>{% endfor %}
+    </ul>
+    <p class="lx-blue-note">{{ home.package_note }}</p>
   </div>
 </section>
 

@@ -2,16 +2,51 @@
   "intro": "집들이·자취·생일 선물부터 한국 여행 기념품까지. 바스바구니에서는 여러 브랜드 도구를 골라 담아도 하나의 바스바구니 패키지로 선물할 수 있어요.",
   "intro_en": "From housewarming gifts to souvenirs from Korea. Mix tools from different brands and give them as one BAthBAGUNI gift.",
   "package": [
-    { "name": "바스 블루 기프트 박스", "name_en": "Bath Blue Gift Box", "text": "코발트 블루 상자에 김이 오르는 바구니 심볼을 담은 대표 기프트 박스." },
-    { "name": "헤더 카드", "name_en": "Header Card", "text": "브러시와 도구를 걸어 보여 주는 크림 베이지 카드." },
-    { "name": "크라프트 띠지", "name_en": "Kraft Band", "text": "타월을 감싸는 내추럴 크라프트 띠지." },
-    { "name": "케어 안내서", "name_en": "Care Instruction", "text": "도구별 세척·건조 방법을 적은 안내 카드." }
+    {
+      "name": "바스 블루 기프트 박스",
+      "name_en": "Bath Blue Gift Box",
+      "text": "코발트 블루 상자에 김이 오르는 바구니 심볼을 담은 대표 기프트 박스.",
+      "image": "/assets/uploads/package/pkg-bath-blue-box.jpg",
+      "image_alt": "바스 블루 기프트 박스 여러 개를 쌓아 둔 모습 (디자인 시안)"
+    },
+    {
+      "name": "헤더 카드",
+      "name_en": "Header Card",
+      "text": "브러시와 도구를 걸어 보여 주는 크림 베이지 카드.",
+      "image": "/assets/uploads/package/pkg-header-card-brush.jpg",
+      "image_alt": "크림색 헤더 카드에 걸린 파란 바디 브러시 (디자인 시안)"
+    },
+    {
+      "name": "크라프트 띠지",
+      "name_en": "Kraft Band",
+      "text": "타월을 감싸는 내추럴 크라프트 띠지.",
+      "image": "/assets/uploads/package/pkg-towel-kraft-band.jpg",
+      "image_alt": "크라프트 띠지를 두른 흰 타월 3개 (디자인 시안)"
+    },
+    {
+      "name": "케어 안내서",
+      "name_en": "Care Instruction",
+      "text": "도구별 세척·건조 방법을 적은 안내 카드.",
+      "image": "/assets/uploads/package/pkg-care-pouch.jpg",
+      "image_alt": "반투명 파우치와 케어 안내 카드 (디자인 시안)"
+    }
   ],
   "package_note": "패키지 이미지는 디자인 시안이며, 실제 포장 구성과 제공 여부는 스토어 안내를 확인해 주세요.",
   "occasions": [
-    { "title": "자취 시작 바구니", "text": "처음 꾸리는 욕실에 필요한 기본 도구 조합." },
-    { "title": "집들이 선물", "text": "받는 사람 취향을 몰라도 실패가 적은 샤워 도구 세트." },
-    { "title": "K-스파 세신 기프트", "title_en": "K-Spa Seshin Gift", "text": "한국식 때수건과 목욕 도구를 담은 여행 기념품.", "text_en": "Korean scrub towels and bath tools, packed as a souvenir from Korea." }
+    {
+      "title": "자취 시작 바구니",
+      "text": "처음 꾸리는 욕실에 필요한 기본 도구 조합."
+    },
+    {
+      "title": "집들이 선물",
+      "text": "받는 사람 취향을 몰라도 실패가 적은 샤워 도구 세트."
+    },
+    {
+      "title": "K-스파 세신 기프트",
+      "title_en": "K-Spa Seshin Gift",
+      "text": "한국식 때수건과 목욕 도구를 담은 여행 기념품.",
+      "text_en": "Korean scrub towels and bath tools, packed as a souvenir from Korea."
+    }
   ],
   "foreign_title": "For visitors to Korea",
   "foreign_text": "Looking for a Korean body scrub (seshin / Italy towel) to take home? Browse the K-spa tools in ZONE 07 TRAVEL and follow our step-by-step seshin routine guide.",

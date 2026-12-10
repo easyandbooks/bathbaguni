@@ -36,8 +36,8 @@
       "label_en": "GIFT & K-SPA",
       "label": "기프트 · K-스파 기념품",
       "url": "/gift/",
-      "image": "/assets/uploads/temp/lux-hero-octopus-tray.jpg",
-      "image_alt": "나무 트레이 위 리넨에 놓인 문어 모양 두피 마사지기와 작은 병 (임시 사진)"
+      "image": "/assets/uploads/package/pkg-bath-blue-box.jpg",
+      "image_alt": "바스바구니 로고가 찍힌 바스 블루 기프트 박스 (디자인 시안)"
     }
   ],
   "edit_title": "바스바구니 에디트",
@@ -64,5 +64,28 @@
       "image": "/assets/uploads/temp/lux-edit-standards.jpg",
       "image_alt": "철제 바구니 옆에 세워 둔 타원형 바디 패드 (임시 사진)"
     }
-  ]
+  ],
+  "package_title": "바스 블루 기프트 박스",
+  "package_title_en": "The Bath Blue Gift Box",
+  "package_text": "여러 브랜드 도구를 골라 담아도, 바스바구니 패키지로 하나의 선물이 돼요. 집들이·자취 선물부터 한국 여행 기념품까지.",
+  "package_text_en": "Mix tools from different brands and give them as one BAthBAGUNI gift.",
+  "package_images": [
+    {
+      "image": "/assets/uploads/package/pkg-gift-set-box.jpg",
+      "image_alt": "타월과 수세미를 담은 파란 기프트 세트 상자 (디자인 시안)"
+    },
+    {
+      "image": "/assets/uploads/package/pkg-header-card-long.jpg",
+      "image_alt": "헤더 카드에 걸린 롱 핸들 브러시 (디자인 시안)"
+    },
+    {
+      "image": "/assets/uploads/package/pkg-scrubber-box.jpg",
+      "image_alt": "물방울 창이 난 상자와 파란 스크러버 (디자인 시안)"
+    },
+    {
+      "image": "/assets/uploads/package/pkg-pouch-band.jpg",
+      "image_alt": "바스바구니 띠지를 두른 천 파우치 (디자인 시안)"
+    }
+  ],
+  "package_note": "패키지 이미지는 디자인 시안이에요. 실제 포장 구성은 스토어 안내를 확인해 주세요."
 }

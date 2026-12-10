@@ -39,5 +39,7 @@
     "address": ""
   },
   "logo": "/assets/brand/logo.jpg",
-  "logo_alt": "바스바구니 로고: 김이 오르는 목욕 바구니와 브러시"
+  "logo_alt": "바스바구니 로고: 김이 오르는 목욕 바구니와 브러시",
+  "logo_mark": "/assets/brand/logo-blue.png",
+  "logo_mark_light": "/assets/brand/logo-cream.png"
 }
