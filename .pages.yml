@@ -351,39 +351,32 @@ content:
       - { name: story_title_en, label: 브랜드 이야기 제목 (영문), type: string }
       - { name: story, label: 브랜드 이야기, type: text }
       - { name: story_en, label: 브랜드 이야기 (영문), type: text }
-      - { name: gift_title, label: 기프트 섹션 제목, type: string }
-      - { name: gift_title_en, label: 기프트 섹션 제목 (영문), type: string }
-      - { name: gift_text, label: 기프트 섹션 설명, type: text }
-      - { name: gift_text_en, label: 기프트 섹션 설명 (영문), type: text }
       - { name: notice, label: 맨 위 안내 띠 문구, type: string }
-      - { name: hero_image, label: 첫 화면 큰 배너 사진, type: image }
-      - { name: hero_image_alt, label: 큰 배너 사진 설명 (대체 텍스트), type: string }
-      - name: side_banners
-        label: 첫 화면 오른쪽 작은 배너 (2개 권장)
+      - name: hero_panels
+        label: 첫 화면 큰 사진 2칸
         type: object
         list: true
         fields:
-          - { name: title, label: 제목, type: string }
-          - { name: sub, label: 작은 글씨, type: string }
-          - { name: url, label: "연결 주소 (예: /tools/#scalp)", type: string }
-          - { name: image, label: 사진, type: image }
+          - { name: label_en, label: 큰 영문 글씨, type: string }
+          - { name: label, label: 작은 한글 글씨, type: string }
+          - { name: url, label: "연결 주소 (예: /tools/)", type: string }
+          - { name: image, label: "사진 (세로 4:5 권장)", type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
-          - { name: tone, label: 배경색, type: select, options: { values: [sky, cream] } }
-      - { name: gift_image, label: 기프트 섹션 사진, type: image }
-      - { name: gift_image_alt, label: 기프트 섹션 사진 설명, type: string }
-      - { name: story_image, label: "브랜드 이야기 사진 (비우면 로고 표시)", type: image }
+      - { name: story_image, label: "브랜드 이야기 가로 사진 (비우면 사진 없이 표시)", type: image }
       - { name: story_image_alt, label: 브랜드 이야기 사진 설명, type: string }
       - { name: picks_title, label: 추천 상품 섹션 제목, type: string }
       - { name: picks_title_en, label: 추천 상품 섹션 제목 (영문), type: string }
-      - name: feature_cards
-        label: 카테고리 큰 카드 (3개 권장)
+      - { name: edit_title, label: 에디트 섹션 제목, type: string }
+      - { name: edit_title_en, label: 에디트 섹션 제목 (영문), type: string }
+      - name: edit_cards
+        label: 에디트 사진 3칸 (가이드·기준 연결)
         type: object
         list: true
         fields:
-          - { name: title, label: 제목, type: string }
-          - { name: en, label: 영문, type: string }
-          - { name: url, label: 연결 주소, type: string }
-          - { name: image, label: 사진, type: image }
+          - { name: label_en, label: 큰 영문 글씨, type: string }
+          - { name: label, label: 작은 한글 글씨, type: string }
+          - { name: url, label: "연결 주소 (예: /tools/)", type: string }
+          - { name: image, label: "사진 (세로 3:4 권장)", type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
 
   - name: guide_copy

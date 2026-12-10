@@ -320,3 +320,135 @@ body{background:#fff}
 }
 .story-img{width:100%;max-width:320px;aspect-ratio:1/1;object-fit:cover;border-radius:24px;justify-self:center}
 @media (min-width:768px){.story:has(.story-img){grid-template-columns:320px 1fr}}
+
+/* ===== 에디토리얼 톤 (아이보리 · 세리프 · 큰 사진) ===== */
+:root{
+  --cream:#FFFCF8; --paper:#FFFCF8; --ink:#1A1A1A; --muted:#5F5A52; --line:#E8E2D8;
+  --serif-en:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --serif:"Noto Serif KR","Cormorant Garamond",Georgia,serif;
+  --display:var(--serif);
+}
+body{background:var(--cream);color:var(--ink);font-size:16px}
+a{color:var(--ink)}
+a:hover{color:var(--blue)}
+h1,h2,.display{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h1{color:var(--ink)}
+.eyebrow{color:var(--muted);font-weight:600;letter-spacing:.18em}
+.section--sky{background:#F4EFE7}
+.tiles{background:#F4EFE7}
+
+/* 안내 띠·헤더 */
+.notice{background:var(--ink);color:#fff;font-weight:500;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase}
+.site-header{background:rgba(255,252,248,.97);border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1.25rem}
+.logo img{border-radius:0;width:36px;height:36px}
+.logo small{font-family:var(--font);letter-spacing:.16em;color:var(--muted);font-weight:500}
+.nav a{font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:0;padding:8px 12px;color:var(--ink)}
+.nav a:hover{background:transparent;text-decoration:underline;text-underline-offset:6px}
+.nav a[aria-current="page"]{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.nav a[aria-current="page"]:hover{background:transparent}
+
+/* 버튼: 각진 검정 */
+.btn{border-radius:0;background:var(--ink);border-color:var(--ink);font-weight:500;letter-spacing:.08em;font-size:.86rem}
+.btn:hover{background:#000;border-color:#000}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn--white{background:#fff;color:var(--ink);border-color:#fff}
+.btn[aria-disabled="true"]{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.chip{border-radius:0}
+.card,.zone,.ph{border-radius:0}
+
+/* 공통 */
+.wrap-wide{max-width:1440px;margin:0 auto;padding:0 12px}
+.lx-narrow{max-width:760px;text-align:center}
+.lx-section{padding:56px 0}
+.lx-kicker{font-family:var(--serif-en);font-size:.85rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.lx-h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.35;margin-bottom:.4em}
+.lx-sub{font-family:var(--serif-en);font-style:italic;font-size:1.2rem;color:var(--muted);margin-bottom:1.6em}
+.lx-h2{text-align:center;font-size:clamp(1.3rem,3.6vw,1.8rem);margin-bottom:28px}
+.lx-h2-en{display:block;font-family:var(--serif-en);font-size:.62em;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:500}
+.lx-link{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.lx-intro{padding:56px 0 24px}
+.lx-intro .declare{margin:0 auto .8em;font-size:.88rem}
+
+/* 2분할 히어로 */
+.lx-hero{display:grid;gap:8px;padding:8px}
+.lx-panel,.lx-tile{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;background:#E9E3D9}
+.lx-panel img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s}
+.lx-tile img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s}
+.lx-panel:hover img,.lx-tile:hover img{transform:scale(1.03)}
+.lx-panel::after,.lx-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.38) 100%)}
+.lx-label{position:absolute;left:0;right:0;bottom:8%;z-index:1;text-align:center;padding:0 12px;display:flex;flex-direction:column;gap:6px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.lx-label-en{font-family:var(--serif-en);font-size:clamp(1.6rem,4.4vw,2.8rem);letter-spacing:.08em;line-height:1.1;font-weight:500}
+.lx-label-ko{font-size:.82rem;letter-spacing:.06em}
+.lx-panel:hover,.lx-tile:hover{color:#fff}
+
+/* 존 타일 */
+.lx-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lx-tiles .lx-label-en{font-size:clamp(1.05rem,2.4vw,1.6rem)}
+.lx-tiles .lx-label-ko{font-size:.74rem}
+.lx-tile--all{aspect-ratio:4/5;background:var(--blue);height:100%}
+.lx-tile--all::after{display:none}
+.lx-tile--all .lx-label{top:50%;bottom:auto;transform:translateY(-50%);text-shadow:none}
+
+/* 에디트 3칸 */
+.lx-edit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lx-tile--edit img{aspect-ratio:3/4}
+
+/* 상품 카드: 테두리·둥근 모서리 없이 */
+.lx-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-bottom:28px}
+.lx-filter button{background:none;border:0;padding:6px 2px;font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.lx-filter button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.tile-img{border-radius:0;background:#F3EFE8}
+.tile-badge{background:rgba(255,252,248,.92);color:var(--ink);border-radius:0;font-weight:600;letter-spacing:.14em;font-size:.62rem}
+.tile-body{text-align:center;padding-top:12px}
+.tile-meta{font-weight:500;letter-spacing:.04em;font-size:.72rem}
+.tile-title{font-family:var(--serif);font-weight:500;font-size:.95rem}
+.tile-price{font-weight:500;font-size:.9rem}
+.tile-link{font-weight:600;font-size:.74rem;letter-spacing:.12em;text-decoration:underline;text-underline-offset:5px;color:var(--ink)}
+
+/* 장점 */
+.lx-proof-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lx-proof{list-style:none;margin:0;padding:0;display:grid;gap:28px;text-align:center}
+.lx-proof h3{font-family:var(--serif);font-weight:500;font-size:1.05rem;margin-bottom:.4em}
+.lx-proof p{color:var(--muted);font-size:.9rem;max-width:320px;margin:0 auto}
+.lx-no{display:block;font-family:var(--serif-en);font-style:italic;font-size:1.4rem;color:var(--blue);margin-bottom:6px}
+
+/* 브랜드 이야기 */
+.lx-story{position:relative;margin:56px 0 0}
+.lx-story img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lx-story-copy{max-width:640px;margin:0 auto;padding:36px 20px 8px;text-align:center}
+.lx-story-copy p{color:var(--muted)}
+
+/* 카테고리 */
+.lx-cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+.lx-cats a{font-size:.9rem;text-decoration:none;border-bottom:1px solid transparent}
+.lx-cats a:hover{border-bottom-color:var(--ink);color:var(--ink)}
+
+/* 푸터: 밝게, 큰 워드마크 */
+.site-footer{background:var(--cream);color:var(--ink);border-top:1px solid var(--line);text-align:center}
+.site-footer a{color:var(--ink)}
+.site-footer h2{color:var(--ink);font-family:var(--serif-en);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
+.site-footer ul{justify-items:center}
+.lx-wordmark{font-family:var(--serif-en);font-size:clamp(2.6rem,9vw,5rem);letter-spacing:.04em;line-height:1;margin:0 0 .1em;font-weight:500}
+.lx-wordmark-ko{font-family:var(--serif);letter-spacing:.3em;font-size:.9rem;margin-bottom:1em}
+.muted-f{color:var(--muted)}
+.partner{border:1px solid var(--line);border-radius:0}
+.biz{border-top:1px solid var(--line);color:var(--muted)}
+.site-footer .btn--white{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.dock{background:rgba(255,252,248,.97)}
+
+@media (min-width:768px){
+  .lx-hero{grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+  .lx-panel img{aspect-ratio:4/5;max-height:calc(100vh - 120px);min-height:520px}
+  .lx-tiles{grid-template-columns:repeat(4,1fr);gap:10px}
+  .lx-edit{grid-template-columns:repeat(3,1fr);gap:10px}
+  .lx-proof{grid-template-columns:repeat(3,1fr)}
+  .lx-story img{aspect-ratio:16/6}
+  .wrap-wide{padding:0 10px}
+  .lx-section{padding:80px 0}
+}
+@media (max-width:959px){ .nav a{padding:8px 10px} }
+@media (prefers-reduced-motion:reduce){ .lx-panel img,.lx-tile img{transition:none} }
+.lx-wordmark{font-size:clamp(2.2rem,5vw,3.2rem);white-space:nowrap}
+@media (max-width:600px){.notice{letter-spacing:.04em;font-size:.68rem}}

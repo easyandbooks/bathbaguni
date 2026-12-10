@@ -6,120 +6,102 @@ permalink: /
 {%- import "macros.njk" as m -%}
 {%- set picks = collections.products | sort(false, false, "data.order") -%}
 
-<section class="shop-hero" aria-labelledby="hero-title">
-  <div class="wrap shop-hero-grid">
-    <a class="banner banner--main" href="/tools/">
-      <img src="{{ home.hero_image }}" alt="{{ home.hero_image_alt }}" width="1600" height="1200" fetchpriority="high">
-      <div class="banner-copy">
-        <span class="eyebrow">{{ site.slogan }}</span>
-        <h1 id="hero-title" class="banner-title">{{ site.hero.title }}</h1>
-        <p class="banner-en" lang="en">{{ site.hero.title_en }}</p>
-        <p class="banner-sub">{{ site.hero.subtitle }}</p>
-        <span class="btn">샤워 도구 전체보기 →</span>
-      </div>
-    </a>
-    <div class="banner-stack">
-      {% for b in home.side_banners %}
-      <a class="banner banner--side banner--{{ b.tone }}" href="{{ b.url }}">
-        <img src="{{ b.image }}" alt="{{ b.image_alt }}" width="1600" height="1200" loading="lazy">
-        <span class="banner-copy"><span class="eyebrow">{{ b.sub }}</span><span class="banner-title display">{{ b.title }}</span></span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-  <div class="wrap">{% include "partials/declare.njk" %}</div>
+{# 1. 2분할 큰 사진 #}
+<section class="lx-hero" aria-label="대표 코너">
+  {% for p in home.hero_panels %}
+  <a class="lx-panel" href="{{ p.url }}">
+    <img src="{{ p.image }}" alt="{{ p.image_alt }}" width="1100" height="1375" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    <span class="lx-label"><span class="lx-label-en" lang="en">{{ p.label_en }}</span><span class="lx-label-ko">{{ p.label }}</span></span>
+  </a>
+  {% endfor %}
 </section>
 
-<section class="section section--tight" aria-labelledby="zones-title">
-  <div class="wrap">
-    <div class="row-head">
-      <h2 id="zones-title">{{ home.zones_title }}<span class="en" lang="en">{{ home.zones_title_en }}</span></h2>
-      <a class="more" href="/tools/">전체보기 →</a>
-    </div>
-    <ul class="circles">
+{# 2. 소개 #}
+<section class="lx-intro" aria-labelledby="hero-title">
+  <div class="wrap lx-narrow">
+    <p class="lx-kicker" lang="en">{{ site.slogan }}</p>
+    <h1 id="hero-title" class="lx-h1">{{ site.hero.title }}</h1>
+    <p class="lx-sub" lang="en">{{ site.hero.title_en }} {{ site.hero.subtitle_en }}</p>
+    {% include "partials/declare.njk" %}
+  </div>
+</section>
+
+{# 3. 존 사진 타일 #}
+<section class="lx-section" aria-labelledby="zones-title">
+  <div class="wrap-wide">
+    <h2 id="zones-title" class="lx-h2">{{ home.zones_title }}<span class="lx-h2-en" lang="en">{{ home.zones_title_en }}</span></h2>
+    <ul class="lx-tiles">
       {% for z in zones.items %}
-      <li><a href="/tools/#{{ z.id }}">
-        <span class="circle">{% if z.image %}<img src="{{ z.image }}" alt="" width="200" height="200" loading="lazy">{% endif %}</span>
-        <span class="circle-name" lang="en">{{ z.name }}</span>
-        <span class="circle-q">{{ z.question }}</span>
+      <li><a class="lx-tile" href="/tools/#{{ z.id }}">
+        {% if z.image %}<img src="{{ z.image }}" alt="{{ z.image_alt }}" width="800" height="1000" loading="lazy">{% endif %}
+        <span class="lx-label"><span class="lx-label-en" lang="en">{{ z.name }}</span><span class="lx-label-ko">{{ z.question }}</span></span>
       </a></li>
       {% endfor %}
+      <li><a class="lx-tile lx-tile--all" href="/tools/">
+        <span class="lx-label"><span class="lx-label-en" lang="en">ALL TOOLS</span><span class="lx-label-ko">샤워 도구 전체 보기</span></span>
+      </a></li>
     </ul>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="picks-title">
-  <div class="wrap">
-    <div class="row-head">
-      <h2 id="picks-title">{{ home.picks_title }}<span class="en" lang="en">{{ home.picks_title_en }}</span></h2>
-      <a class="more" href="/tools/">더 보기 →</a>
-    </div>
-    <div role="group" aria-label="존별로 보기" class="chips" data-filter-group="zones" data-target="picks">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
-      {% for z in zones.items %}{% if picks | inZone(z.id) | length %}<button type="button" class="chip" data-filter="{{ z.id }}" aria-pressed="false" lang="en">{{ z.name }}</button>{% endif %}{% endfor %}
+{# 4. 상품 #}
+<section class="lx-section" aria-labelledby="picks-title">
+  <div class="wrap-wide">
+    <h2 id="picks-title" class="lx-h2">{{ home.picks_title }}<span class="lx-h2-en" lang="en">{{ home.picks_title_en }}</span></h2>
+    <div role="group" aria-label="존별로 보기" class="lx-filter" data-filter-group="zones" data-target="picks">
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      {% for z in zones.items %}{% if picks | inZone(z.id) | length %}<button type="button" data-filter="{{ z.id }}" aria-pressed="false" lang="en">{{ z.name }}</button>{% endif %}{% endfor %}
     </div>
     <p id="picks-status" class="sr-only" aria-live="polite"></p>
     <ul class="pgrid" id="picks">
       {% for p in picks %}{{ m.product_tile(p, zones, categories, collections.brands, site) }}{% endfor %}
     </ul>
-    <p class="center"><a class="btn btn--ghost" href="/tools/">샤워 도구 {{ picks | length }}종 모두 보기</a></p>
+    <p class="center"><a class="lx-link" href="/tools/">샤워 도구 {{ picks | length }}종 모두 보기</a></p>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="feature-title">
-  <div class="wrap">
-    <h2 id="feature-title" class="sr-only">인기 카테고리</h2>
-    <ul class="features">
-      {% for f in home.feature_cards %}
-      <li><a class="feature" href="{{ f.url }}">
-        <img src="{{ f.image }}" alt="{{ f.image_alt }}" width="1000" height="1000" loading="lazy">
-        <span class="feature-label"><span>{{ f.title }}<span class="en" lang="en">{{ f.en }}</span></span><span class="arrow" aria-hidden="true">→</span></span>
+{# 5. 에디트 3칸 #}
+<section class="lx-section" aria-labelledby="edit-title">
+  <div class="wrap-wide">
+    <h2 id="edit-title" class="lx-h2">{{ home.edit_title }}<span class="lx-h2-en" lang="en">{{ home.edit_title_en }}</span></h2>
+    <ul class="lx-edit">
+      {% for c in home.edit_cards %}
+      <li><a class="lx-tile lx-tile--edit" href="{{ c.url }}">
+        <img src="{{ c.image }}" alt="{{ c.image_alt }}" width="900" height="1200" loading="lazy">
+        <span class="lx-label"><span class="lx-label-en" lang="en">{{ c.label_en }}</span><span class="lx-label-ko">{{ c.label }}</span></span>
       </a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="why-title">
+{# 6. 장점 #}
+<section class="lx-section lx-proof-wrap" aria-labelledby="why-title">
   <div class="wrap">
-    <h2 id="why-title">바스바구니에서 고르면<span class="en" lang="en">Why BAthBAGUNI</span></h2>
-    <ul class="proof">
-      {% for p in home.proof %}<li><span class="proof-no">0{{ loop.index }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>{% endfor %}
+    <h2 id="why-title" class="lx-h2">바스바구니에서 고르면<span class="lx-h2-en" lang="en">Why BAthBAGUNI</span></h2>
+    <ul class="lx-proof">
+      {% for p in home.proof %}<li><span class="lx-no" lang="en">0{{ loop.index }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section section--blue gift-band" aria-labelledby="gift-title">
-  <div class="wrap gift-grid">
-    <div>
-      <span class="eyebrow" style="color:#D6E1FA">GIFT &amp; K-SPA SOUVENIR</span>
-      <h2 id="gift-title">{{ home.gift_title }}<span class="en" lang="en">{{ home.gift_title_en }}</span></h2>
-      <p>{{ home.gift_text }}</p>
-      <p class="en" lang="en">{{ home.gift_text_en }}</p>
-      <div class="btn-row"><a class="btn btn--white" href="/gift/">기프트 &amp; K-스파 세트 보기</a><a class="btn btn--line-white" href="/guide/#seshin">세신 루틴 가이드</a></div>
-    </div>
-    {% if home.gift_image %}<img class="gift-img" src="{{ home.gift_image }}" alt="{{ home.gift_image_alt }}" width="1000" height="1000" loading="lazy">{% endif %}
+{# 7. 브랜드 이야기 #}
+<section class="lx-story" aria-labelledby="story-title">
+  {% if home.story_image %}<img src="{{ home.story_image }}" alt="{{ home.story_image_alt }}" width="1200" height="525" loading="lazy">{% endif %}
+  <div class="lx-story-copy">
+    <p class="lx-kicker" lang="en">OUR STORY</p>
+    <h2 id="story-title" class="lx-h2">{{ home.story_title }}<span class="lx-h2-en" lang="en">{{ home.story_title_en }}</span></h2>
+    <p>{{ home.story }}</p>
+    <a class="lx-link" href="/about/">브랜드 이야기 보기</a>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="story-title">
-  <div class="wrap story">
-    {% if home.story_image %}<img class="story-img" src="{{ home.story_image }}" alt="{{ home.story_image_alt }}" width="800" height="800" loading="lazy">{% else %}<img class="logo-big" src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="300" height="300" loading="lazy">{% endif %}
-    <div>
-      <span class="eyebrow">K-BATH, REIMAGINED</span>
-      <h2 id="story-title">{{ home.story_title }}<span class="en" lang="en">{{ home.story_title_en }}</span></h2>
-      <p>{{ home.story }}</p>
-      <p class="en" lang="en">{{ home.story_en }}</p>
-      <a href="/about/">브랜드 이야기와 6가지 기준 →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight section--sky" aria-labelledby="cat-title">
+{# 8. 카테고리 #}
+<section class="lx-section" aria-labelledby="cat-title">
   <div class="wrap">
-    <h2 id="cat-title">카테고리로 찾기<span class="en" lang="en">Shop by category</span></h2>
-    <div class="btn-row">
-      {% for c in categories.items %}<a class="chip" href="/tools/?cat={{ c.id }}">{{ c.no }} {{ c.name }}</a>{% endfor %}
-    </div>
+    <h2 id="cat-title" class="lx-h2">카테고리<span class="lx-h2-en" lang="en">Shop by category</span></h2>
+    <ul class="lx-cats">
+      {% for c in categories.items %}<li><a href="/tools/?cat={{ c.id }}">{{ c.name }}</a></li>{% endfor %}
+    </ul>
   </div>
 </section>
