@@ -369,6 +369,10 @@ content:
           - { name: image, label: 사진, type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
           - { name: tone, label: 배경색, type: select, options: { values: [sky, cream] } }
+      - { name: gift_image, label: 기프트 섹션 사진, type: image }
+      - { name: gift_image_alt, label: 기프트 섹션 사진 설명, type: string }
+      - { name: story_image, label: "브랜드 이야기 사진 (비우면 로고 표시)", type: image }
+      - { name: story_image_alt, label: 브랜드 이야기 사진 설명, type: string }
       - { name: picks_title, label: 추천 상품 섹션 제목, type: string }
       - { name: picks_title_en, label: 추천 상품 섹션 제목 (영문), type: string }
       - name: feature_cards

@@ -98,13 +98,13 @@ permalink: /
       <p class="en" lang="en">{{ home.gift_text_en }}</p>
       <div class="btn-row"><a class="btn btn--white" href="/gift/">기프트 &amp; K-스파 세트 보기</a><a class="btn btn--line-white" href="/guide/#seshin">세신 루틴 가이드</a></div>
     </div>
-    <img class="gift-img" src="/assets/uploads/products/scrub-gloves-color.jpg" alt="여러 색의 바디 스크럽 장갑" width="1000" height="1000" loading="lazy">
+    {% if home.gift_image %}<img class="gift-img" src="{{ home.gift_image }}" alt="{{ home.gift_image_alt }}" width="1000" height="1000" loading="lazy">{% endif %}
   </div>
 </section>
 
 <section class="section section--tight" aria-labelledby="story-title">
   <div class="wrap story">
-    <img class="logo-big" src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="300" height="300" loading="lazy">
+    {% if home.story_image %}<img class="story-img" src="{{ home.story_image }}" alt="{{ home.story_image_alt }}" width="800" height="800" loading="lazy">{% else %}<img class="logo-big" src="{{ site.logo }}" alt="{{ site.logo_alt }}" width="300" height="300" loading="lazy">{% endif %}
     <div>
       <span class="eyebrow">K-BATH, REIMAGINED</span>
       <h2 id="story-title">{{ home.story_title }}<span class="en" lang="en">{{ home.story_title_en }}</span></h2>

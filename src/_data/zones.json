@@ -8,8 +8,8 @@
       "question": "바스바구니가 처음이라면?",
       "question_en": "New to BAthBAGUNI? Start here.",
       "description": "바스바구니를 처음 만나는 대표 큐레이션",
-      "image": "/assets/uploads/products/metalball-scrubber-3color.jpg",
-      "image_alt": "블루·그린·핑크 메탈볼 바디 스크러버"
+      "image": "/assets/uploads/temp/temp-bath-sponge.jpg",
+      "image_alt": "끈이 달린 흰색 샤워 스펀지 (임시 사진)"
     },
     {
       "id": "body",
@@ -19,8 +19,8 @@
       "question": "매일 쓰는 샤워타월, 나에게 맞는 건?",
       "question_en": "Which body scrubber suits you?",
       "description": "샤워타월·샤워볼·스크러버 핵심 라인업",
-      "image": "/assets/uploads/products/silicone-scrubber-3color.jpg",
-      "image_alt": "실리콘 바디 스크러버 3가지 색"
+      "image": "/assets/uploads/temp/temp-pink-mitt-arm.jpg",
+      "image_alt": "팔을 닦는 분홍색 바디 장갑 (임시 사진)"
     },
     {
       "id": "scalp",
@@ -30,8 +30,8 @@
       "question": "두피까지 시원하게 감고 싶다면?",
       "question_en": "Want a refreshing scalp wash?",
       "description": "두피 마사지 브러시 라인업",
-      "image": "/assets/uploads/products/scalp-brush-shell-4color.jpg",
-      "image_alt": "걸어 둔 조개 모양 두피 브러시 4개"
+      "image": "/assets/uploads/temp/temp-scalp-brush.jpg",
+      "image_alt": "베이지색 두피 브러시 (임시 사진)"
     },
     {
       "id": "back",
@@ -41,8 +41,8 @@
       "question": "등을 편하게 씻고 싶다면?",
       "question_en": "Want to wash your back with ease?",
       "description": "길이·강도 비교 큐레이션",
-      "image": "/assets/uploads/products/long-back-brush-blue.jpg",
-      "image_alt": "롱 핸들 등 브러시"
+      "image": "/assets/uploads/temp/temp-loofah-long-brush.jpg",
+      "image_alt": "분홍 샤워볼이 달린 롱 브러시 (임시 사진)"
     },
     {
       "id": "foot",
@@ -52,8 +52,8 @@
       "question": "발 관리, 어디서부터 시작할까?",
       "question_en": "Where to start with foot care?",
       "description": "각질·세정·마사지 3단 풋케어 제안",
-      "image": "/assets/uploads/products/paw-foot-scrubber.jpg",
-      "image_alt": "발바닥 모양 풋 스크러버 매트"
+      "image": "/assets/uploads/temp/temp-foot-care-bed.jpg",
+      "image_alt": "침대 위 발 관리 (임시 사진)"
     },
     {
       "id": "bathroom",
@@ -63,8 +63,8 @@
       "question": "도구를 깨끗하게 말리고 정리하려면?",
       "question_en": "How to keep your tools dry and tidy?",
       "description": "건조·위생·정리 액세서리 라인",
-      "image": "/assets/uploads/products/soap-case-3color.jpg",
-      "image_alt": "비누 케이스 3가지 색"
+      "image": "/assets/uploads/temp/temp-wall-holders.jpg",
+      "image_alt": "타일 벽에 붙인 원형 홀더 4개 (임시 사진)"
     },
     {
       "id": "travel",
@@ -74,8 +74,8 @@
       "question": "여행 가방에, 한국 기념품으로?",
       "question_en": "For your trip, or a souvenir from Korea?",
       "description": "여행 키트 + K-스파 기념품 패키지",
-      "image": "/assets/uploads/products/scrub-gloves-color.jpg",
-      "image_alt": "여러 색의 바디 스크럽 장갑"
+      "image": "/assets/uploads/temp/temp-travel-pouch-kit.jpg",
+      "image_alt": "파우치로 꾸린 목욕 키트 (임시 사진)"
     }
   ]
 }
