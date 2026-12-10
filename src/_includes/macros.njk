@@ -1,0 +1,47 @@
+{# 공통 조각 #}
+
+{% macro store_button(site, label, cls="btn") %}
+  {%- if site.channels.store_url -%}
+    <a class="{{ cls }}" href="{{ site.channels.store_url }}" rel="noopener" target="_blank">{{ label or site.channels.store_label or "온라인 스토어" }}<span class="sr-only"> (새 창)</span></a>
+  {%- else -%}
+    <span class="{{ cls }}" aria-disabled="true">스토어 오픈 준비 중</span>
+  {%- endif -%}
+{% endmacro %}
+
+{% macro photo(src, alt, label, ratio="ratio-45", w=800, h=1000) %}
+  {%- if src -%}
+    <img src="{{ src }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async">
+  {%- else -%}
+    <div class="ph {{ ratio }}" role="img" aria-label="사진 준비 중: {{ label }}">사진 자리<span>{{ label }}</span></div>
+  {%- endif -%}
+{% endmacro %}
+
+{% macro product_card(p, zones, categories, brands, site) %}
+  {%- set d = p.data -%}
+  {%- set cat = categories.items | byId(d.category) -%}
+  {%- set brand = d.brand | findBrand(brands) -%}
+  <li data-cat="{{ d.category }}">
+    <article class="card">
+      {{ photo(d.image, d.image_alt or d.title, d.title) }}
+      <div class="card-body">
+        {% if cat %}<span class="card-tag">{{ cat.name }}</span>{% endif %}
+        {% if brand %}<span class="card-brand">{{ brand.data.name }}</span>{% endif %}
+        <h3 class="card-title">{{ d.title }}{% if d.title_en %}<span class="en" lang="en">{{ d.title_en }}</span>{% endif %}</h3>
+        {% if d.summary %}<p class="card-sum">{{ d.summary }}</p>{% endif %}
+        {% if d.curator_note %}<p class="card-why"><strong>고른 이유</strong> {{ d.curator_note }}</p>{% endif %}
+        {% if d.material or d.care %}
+        <dl class="spec">
+          {% if d.material %}<dt>소재</dt><dd>{{ d.material }}</dd>{% endif %}
+          {% if d.care %}<dt>관리</dt><dd>{{ d.care }}</dd>{% endif %}
+        </dl>
+        {% endif %}
+        <p class="price">{% if d.price %}{{ d.price }}{% else %}<small>가격은 스토어에서 확인</small>{% endif %}</p>
+        {%- if d.buy_url -%}
+          <a class="btn btn--sm" href="{{ d.buy_url }}" rel="noopener" target="_blank">스토어에서 보기</a>
+        {%- else -%}
+          {{ store_button(site, "스토어에서 보기", "btn btn--sm") }}
+        {%- endif -%}
+      </div>
+    </article>
+  </li>
+{% endmacro %}

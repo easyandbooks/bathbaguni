@@ -331,3 +331,108 @@ content:
           - { name: path, label: "주소 (바꾸지 마세요)", type: string }
           - { name: title, label: 검색 결과 제목, type: string }
           - { name: description, label: 검색 결과 설명 (80~120자 권장), type: text }
+
+  # ───────── 8. 페이지 문구 (홈 · 가이드 · 기프트 · 브랜드) ─────────
+  - name: home_copy
+    label: "페이지 문구: 홈"
+    type: file
+    path: src/_data/home.json
+    fields:
+      - name: proof
+        label: 첫 화면 아래 장점 3가지
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: text, label: 설명, type: text }
+      - { name: zones_title, label: 존 섹션 제목, type: string }
+      - { name: zones_title_en, label: 존 섹션 제목 (영문), type: string }
+      - { name: story_title, label: 브랜드 이야기 제목, type: string }
+      - { name: story_title_en, label: 브랜드 이야기 제목 (영문), type: string }
+      - { name: story, label: 브랜드 이야기, type: text }
+      - { name: story_en, label: 브랜드 이야기 (영문), type: text }
+      - { name: gift_title, label: 기프트 섹션 제목, type: string }
+      - { name: gift_title_en, label: 기프트 섹션 제목 (영문), type: string }
+      - { name: gift_text, label: 기프트 섹션 설명, type: text }
+      - { name: gift_text_en, label: 기프트 섹션 설명 (영문), type: text }
+
+  - name: guide_copy
+    label: "페이지 문구: 사용 가이드"
+    type: file
+    path: src/_data/guide.json
+    fields:
+      - { name: intro, label: 첫 문단, type: text }
+      - { name: intro_en, label: 첫 문단 (영문), type: text }
+      - name: parts
+        label: 부위별 고르는 법
+        type: object
+        list: true
+        fields:
+          - { name: zone, label: "연결할 존 ID (body, back, scalp, foot 등)", type: string }
+          - { name: title, label: 제목, type: string }
+          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: text, label: 설명, type: text }
+      - { name: seshin_title, label: 세신 루틴 제목, type: string }
+      - name: seshin_steps
+        label: 세신 루틴 단계 (중·일 설명은 원어민 검수 후 입력하면 화면에 나타남)
+        type: object
+        list: true
+        fields:
+          - { name: ko, label: 단계 이름, type: string }
+          - { name: ko_text, label: 설명, type: text }
+          - { name: en, label: 영문 이름, type: string }
+          - { name: en_text, label: 영문 설명, type: text }
+          - { name: zh, label: 중국어 이름, type: string }
+          - { name: zh_text, label: 중국어 설명, type: text }
+          - { name: ja, label: 일본어 이름, type: string }
+          - { name: ja_text, label: 일본어 설명, type: text }
+      - { name: seshin_note, label: 세신 주의사항, type: text }
+      - { name: seshin_note_en, label: 세신 주의사항 (영문), type: text }
+      - name: hygiene
+        label: 위생 관리 수칙
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: text, label: 설명, type: text }
+
+  - name: gift_copy
+    label: "페이지 문구: 기프트"
+    type: file
+    path: src/_data/gift.json
+    fields:
+      - { name: intro, label: 첫 문단, type: text }
+      - { name: intro_en, label: 첫 문단 (영문), type: text }
+      - name: package
+        label: 패키지 구성 소개
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 이름, type: string }
+          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: text, label: 설명, type: text }
+      - { name: package_note, label: 패키지 안내 문구, type: text }
+      - name: occasions
+        label: 세트 등록 전 보여 줄 상황별 제안
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: text, label: 설명, type: text }
+          - { name: text_en, label: 설명 (영문), type: text }
+      - { name: foreign_title, label: 외국인 안내 제목 (영문), type: string }
+      - { name: foreign_text, label: 외국인 안내 (영문), type: text }
+      - { name: group_title, label: 단체 선물 제목, type: string }
+      - { name: group_text, label: 단체 선물 설명, type: text }
+
+  - name: about_copy
+    label: "페이지 문구: 브랜드 스토리"
+    type: file
+    path: src/_data/about.json
+    fields:
+      - { name: story_title, label: 제목, type: string }
+      - { name: story, label: 문단, type: text, list: true }
+      - { name: story_en, label: 영문 요약, type: text }
+      - { name: criteria_title, label: 비교 기준 제목, type: string }
+      - { name: criteria, label: 비교 기준, type: string, list: true }

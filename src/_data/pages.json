@@ -1,7 +1,27 @@
 {
-  "home":  { "path": "/",       "title": "바스바구니 BAthBAGUNI | 샤워·목욕 도구 전문점, K-SPA & SHOWER TOOLS", "description": "" },
-  "tools": { "path": "/tools/", "title": "샤워 도구 전체보기 | 부위별·목적별 큐레이션 | 바스바구니", "description": "" },
-  "guide": { "path": "/guide/", "title": "샤워 루틴 & 사용 가이드 | 도구 선택·위생·교체주기 | 바스바구니", "description": "" },
-  "gift":  { "path": "/gift/",  "title": "기프트 · K-스파 기념품 | Gift & K-Spa Souvenir | 바스바구니", "description": "" },
-  "about": { "path": "/about/", "title": "브랜드 스토리 · 자주 묻는 질문 | 바스바구니", "description": "" }
+  "home": {
+    "path": "/",
+    "title": "바스바구니 BAthBAGUNI | 샤워·목욕 도구 전문점, K-SPA & SHOWER TOOLS",
+    "description": "바스바구니(BAthBAGUNI)는 여러 브랜드의 샤워·목욕 도구를 바디·등·두피·발 부위별, 목적별로 모아 같은 기준으로 비교하는 샤워 도구 전문 편집숍입니다. K-SPA & SHOWER TOOLS."
+  },
+  "tools": {
+    "path": "/tools/",
+    "title": "샤워 도구 전체보기 | 부위별·목적별 큐레이션 | 바스바구니",
+    "description": "샤워타월, 바디·등 브러시, 두피 마사지 브러시, 때밀이 타월까지. 7개 사용 목적 존과 10개 카테고리로 여러 브랜드 샤워 도구의 소재와 관리법을 비교해 보세요."
+  },
+  "guide": {
+    "path": "/guide/",
+    "title": "샤워 루틴 & 사용 가이드 | 도구 선택·위생·교체주기 | 바스바구니",
+    "description": "부위별 샤워 도구 고르는 법, 한국식 세신(K-스파) 루틴, 욕실 도구 세척·건조 등 위생 관리법을 정리한 바스바구니 사용 가이드입니다."
+  },
+  "gift": {
+    "path": "/gift/",
+    "title": "기프트 · K-스파 기념품 | Gift & K-Spa Souvenir | 바스바구니",
+    "description": "집들이·자취 선물과 한국 여행 기념품(Korean body scrub, seshin towel). 여러 브랜드 샤워 도구를 바스 블루 기프트 박스에 담는 바스바구니 기프트 안내."
+  },
+  "about": {
+    "path": "/about/",
+    "title": "브랜드 스토리 · 자주 묻는 질문 | 바스바구니",
+    "description": "샤워 도구 전문 편집숍 바스바구니의 브랜드 이야기와 6가지 기준, 구매·관리·선물에 관한 자주 묻는 질문을 확인하세요."
+  }
 }

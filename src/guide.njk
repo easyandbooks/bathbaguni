@@ -1,0 +1,93 @@
+---
+layout: layouts/base.njk
+pageKey: guide
+permalink: /guide/
+---
+{%- import "macros.njk" as m -%}
+<section class="section tiles" style="padding-bottom:36px">
+  <div class="wrap">
+    <span class="eyebrow">HOW TO USE &amp; CARE</span>
+    <h1>샤워 루틴 &amp; 사용 가이드</h1>
+    <p class="lead">{{ guide.intro }}<span class="en" lang="en">{{ guide.intro_en }}</span></p>
+    {% include "partials/declare.njk" %}
+    <nav aria-label="가이드 목차">
+      <ul class="toc">
+        <li><a class="chip" href="#parts">부위별 고르는 법</a></li>
+        <li><a class="chip" href="#seshin">K-스파 세신 루틴</a></li>
+        <li><a class="chip" href="#hygiene">위생 관리</a></li>
+        {% if collections.guides | length %}<li><a class="chip" href="#articles">가이드 글</a></li>{% endif %}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section class="section" id="parts" aria-labelledby="parts-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="parts-title">부위별 도구 고르는 법<span class="en" lang="en">Choosing tools by body part</span></h2>
+    </header>
+    <ul class="parts">
+      {% for p in guide.parts %}
+      {%- set z = zones.items | byId(p.zone) -%}
+      <li class="part">
+        <h3>{{ p.title }} <span class="en" lang="en" style="display:inline">{{ p.title_en }}</span></h3>
+        <p>{{ p.text }}</p>
+        {% if z %}<a href="/tools/#{{ z.id }}">{{ z.code }} {{ z.name }} 도구 보기 →</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--blue" id="seshin" aria-labelledby="seshin-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="eyebrow" style="color:#D6E1FA">K-SPA SESHIN ROUTINE</span>
+      <h2 id="seshin-title">{{ guide.seshin_title }}<span class="en" lang="en">Korean body scrub (seshin) at home</span></h2>
+    </header>
+    <ol class="steps">
+      {% for s in guide.seshin_steps %}
+      <li class="step">
+        <h3>{{ s.ko }} <span lang="en" style="font-weight:600;color:var(--muted)">{{ s.en }}</span></h3>
+        <p>{{ s.ko_text }}</p>
+        <p class="en" lang="en">{{ s.en_text }}</p>
+        {% if s.zh_text %}<p class="en" lang="zh">{{ s.zh }} · {{ s.zh_text }}</p>{% endif %}
+        {% if s.ja_text %}<p class="en" lang="ja">{{ s.ja }} · {{ s.ja_text }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="note">{{ guide.seshin_note }}<br><span lang="en">{{ guide.seshin_note_en }}</span></p>
+    <p style="margin-top:18px"><a class="btn btn--white" href="/tools/#travel">세신·여행 도구 보기</a></p>
+  </div>
+</section>
+
+<section class="section" id="hygiene" aria-labelledby="hy-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="hy-title">욕실 도구 위생 관리<span class="en" lang="en">Keeping your tools clean</span></h2>
+      <p>브랜드와 소재가 달라도 기본은 같아요. 소재별 자세한 관리법은 상품 카드의 '관리' 항목을 확인하세요.</p>
+    </header>
+    <ul class="checks">
+      {% for h in guide.hygiene %}<li><strong>{{ h.title }}</strong><br>{{ h.text }}</li>{% endfor %}
+    </ul>
+    <p style="margin-top:20px"><a href="/tools/#bathroom">ZONE 06 BATHROOM 건조·정리 도구 보기 →</a></p>
+  </div>
+</section>
+
+{% if collections.guides | length %}
+<section class="section section--sky" id="articles" aria-labelledby="art-title">
+  <div class="wrap">
+    <h2 id="art-title">가이드 · 브랜드 소식</h2>
+    <ul class="parts">
+      {% for a in collections.guides | reverse %}
+      <li class="part">
+        <span class="card-tag">{{ a.data.type }}{% if a.data.date %} · {{ a.data.date | string | truncate(10, true, "") }}{% endif %}</span>
+        <h3>{{ a.data.title }}</h3>
+        {% if a.data.summary %}<p>{{ a.data.summary }}</p>{% endif %}
+        <div>{{ a.content | safe }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

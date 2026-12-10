@@ -1,13 +1,98 @@
+{%- set pg = pages[pageKey] if pageKey else null -%}
+{%- set title = (pg.title if pg else (pageTitle or site.brand_name)) -%}
+{%- set desc = (pg.description if (pg and pg.description) else (pageDescription or site.intro)) -%}
 <!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ pageTitle or site.brand_name }}</title>
-  {% if pageDescription %}<meta name="description" content="{{ pageDescription }}">{% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ desc }}">
   {% if siteUrl %}<link rel="canonical" href="{{ siteUrl }}{{ page.url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.brand_name }} {{ site.brand_name_en }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ desc }}">
+  {% if siteUrl %}<meta property="og:url" content="{{ siteUrl }}{{ page.url }}">
+  <meta property="og:image" content="{{ siteUrl }}{{ site.logo }}">{% endif %}
+  <meta name="theme-color" content="#1E45C8">
+  <link rel="icon" href="{{ site.logo }}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </head>
 <body>
+{%- import "macros.njk" as m -%}
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="{{ site.brand_name }} {{ site.brand_name_en }} 홈">
+      <img src="{{ site.logo }}" alt="" width="40" height="40">
+      <span>{{ site.brand_name }}<small>{{ site.slogan }}</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      {% for n in nav %}<a href="{{ n.url }}"{% if n.key == pageKey %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+    </nav>
+    <div class="header-cta">{{ m.store_button(site, "온라인 스토어", "btn btn--sm") }}</div>
+  </div>
+</header>
+
+<main id="main">
 {{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="display" style="font-size:1.6rem;color:#fff;margin-bottom:.2em">{{ site.brand_name }} <span lang="en">{{ site.brand_name_en }}</span></p>
+        <p class="muted-f">{{ site.slogan }} · {{ site.definition }}</p>
+        <p class="muted-f" lang="en">{{ site.definition_en }}</p>
+      </div>
+      <div>
+        <h2>고객 안내</h2>
+        <ul>
+          <li>{% if site.channels.store_url %}<a href="{{ site.channels.store_url }}" rel="noopener" target="_blank">{{ site.channels.store_label or "온라인 스토어" }}</a>{% else %}<span class="muted-f">온라인 스토어: 오픈 준비 중</span>{% endif %}</li>
+          {% if site.channels.smartstore_url and site.channels.smartstore_url != site.channels.store_url %}<li><a href="{{ site.channels.smartstore_url }}" rel="noopener" target="_blank">스마트스토어</a></li>{% endif %}
+          {% if site.channels.instagram_url %}<li><a href="{{ site.channels.instagram_url }}" rel="noopener" target="_blank">인스타그램</a></li>{% endif %}
+          {% if site.contact.email %}<li>이메일 <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
+          {% if site.contact.phone %}<li>전화 <a href="tel:{{ site.contact.phone | replace(' ', '') | replace('-', '') }}">{{ site.contact.phone }}</a></li>{% endif %}
+          {% for n in nav %}{% if n.key != "home" %}<li><a href="{{ n.url }}">{{ n.label }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </div>
+      <div class="partner">
+        <h2>파트너 문의 (입점 · 팝업 제휴)</h2>
+        <p class="muted-f">바스바구니 입점과 팝업 제휴는 아래로 문의해 주세요.</p>
+        <ul>
+          {% if site.contact.partner_email %}<li>이메일 <a href="mailto:{{ site.contact.partner_email }}">{{ site.contact.partner_email }}</a></li>{% endif %}
+          {% if site.contact.partner_phone %}<li>전화 <a href="tel:{{ site.contact.partner_phone | replace(' ', '') | replace('-', '') }}">{{ site.contact.partner_phone }}</a></li>{% endif %}
+          {% if not site.contact.partner_email and not site.contact.partner_phone %}<li class="muted-f">문의처 준비 중</li>{% endif %}
+        </ul>
+        {% if site.contact.partner_form_url %}<p style="margin-top:12px"><a class="btn btn--white btn--sm" href="{{ site.contact.partner_form_url }}" rel="noopener" target="_blank">파트너 문의하기</a></p>
+        {% elif site.contact.partner_email %}<p style="margin-top:12px"><a class="btn btn--white btn--sm" href="mailto:{{ site.contact.partner_email }}?subject={{ '[파트너 문의] 입점·팝업' | urlencode }}">파트너 문의하기</a></p>{% endif %}
+      </div>
+    </div>
+    {% if site.business.show_in_footer %}
+    <p class="biz">
+      {% if site.business.company_name %}상호 {{ site.business.company_name }}{% endif %}
+      {% if site.business.representative %} · 대표 {{ site.business.representative }}{% endif %}
+      {% if site.business.business_number %} · 사업자등록번호 {{ site.business.business_number }}{% endif %}
+      {% if site.business.mail_order_number %} · 통신판매업 {{ site.business.mail_order_number }}{% endif %}
+      {% if site.business.address %}<br>{{ site.business.address }}{% endif %}
+    </p>
+    {% endif %}
+    <p class="biz">© {{ build.year }} {{ site.brand_name }} {{ site.brand_name_en }}</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="빠른 이동">
+  <a class="btn btn--ghost" href="/tools/">도구 둘러보기</a>
+  {% if site.channels.store_url %}{{ m.store_button(site, "스토어 바로가기", "btn") }}{% else %}<a class="btn" href="/gift/">기프트 보기</a>{% endif %}
+</div>
+{% if extraScript %}<script>{{ extraScript | safe }}</script>{% endif %}
 </body>
 </html>
