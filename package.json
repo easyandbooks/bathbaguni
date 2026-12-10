@@ -1,5 +1,5 @@
 {
-  "name": "bathbaguni-site",
+  "name": "bathbaguni",
   "private": true,
   "type": "module",
   "description": "바스바구니(BAthBAGUNI) 공식 홈페이지 - Eleventy + Pages CMS + Netlify",
