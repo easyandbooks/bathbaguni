@@ -62,7 +62,29 @@ content:
       - { name: logo, label: 로고 이미지, type: image }
       - { name: logo_alt, label: 로고 설명(대체 텍스트), type: string }
 
-  # ───────── 2. 상품 (7개 존 × 10개 카테고리) ─────────
+  # ───────── 2. 입점 브랜드 (편집숍) ─────────
+  - name: brands
+    label: 입점 브랜드
+    type: collection
+    path: src/brands
+    filename: "{primary}.md"
+    view:
+      fields: [name, country, published]
+      primary: name
+    fields:
+      - { name: published, label: 사이트에 공개, type: boolean, default: false }
+      - { name: name, label: 브랜드명, type: string, required: true }
+      - { name: name_en, label: 브랜드명 (영문), type: string }
+      - { name: intro, label: 브랜드 소개 (확인된 사실만), type: text }
+      - { name: intro_en, label: 브랜드 소개 (영문), type: text }
+      - { name: country, label: 제조국, type: string }
+      - { name: website, label: 공식 사이트, type: string }
+      - { name: logo, label: 브랜드 로고, type: image }
+      - { name: logo_alt, label: 로고 설명(대체 텍스트), type: string }
+      - { name: usage_permission, label: "브랜드명·로고·사진 사용 허락 받음", type: boolean, default: false }
+      - { name: order, label: 정렬 순서, type: number }
+
+  # ───────── 3. 상품 (여러 브랜드 · 7개 존 × 10개 카테고리) ─────────
   - name: products
     label: 상품
     type: collection
@@ -75,6 +97,16 @@ content:
       - { name: published, label: 사이트에 공개, type: boolean, default: false }
       - { name: title, label: 상품명, type: string, required: true }
       - { name: title_en, label: 상품명 (영문), type: string }
+      - name: brand
+        label: 브랜드
+        type: reference
+        options:
+          collection: brands
+          search: name
+          label: "{name}"
+      - { name: curator_note, label: 바스바구니가 고른 이유 (한 줄), type: string }
+      - { name: curator_note_en, label: 고른 이유 (영문), type: string }
+      - { name: sponsored, label: "광고·협찬 상품 ('광고' 표시)", type: boolean, default: false }
       - name: zone
         label: 사용 목적 존
         type: select
@@ -121,6 +153,11 @@ content:
       - { name: material, label: 소재, type: string }
       - { name: care, label: 세척·건조법, type: text }
       - { name: replace_cycle, label: 권장 교체주기, type: string }
+      - name: replace_cycle_source
+        label: 교체주기 출처
+        type: select
+        options:
+          values: [브랜드 권장, 바스바구니 기준]
       - { name: price, label: "가격 (비워두면 '스토어에서 확인' 표시)", type: string }
       - { name: buy_url, label: 구매 링크, type: string }
       - { name: image, label: 상품 사진, type: image }
@@ -128,7 +165,7 @@ content:
       - { name: order, label: 정렬 순서 (작을수록 앞), type: number }
       - { name: body, label: 상세 설명, type: rich-text }
 
-  # ───────── 3. 기프트 세트 ─────────
+  # ───────── 4. 기프트 세트 ─────────
   - name: gifts
     label: 기프트 · K-스파 세트
     type: collection
@@ -147,7 +184,7 @@ content:
         options:
           multiple: true
           values: [집들이, 자취 시작, 생일, 일상 선물, 외국인 친구, 한국 여행 기념품, 단체 선물]
-      - { name: items, label: 구성품, type: string, list: true }
+      - { name: items, label: "구성품 (브랜드명 + 상품명)", type: string, list: true }
       - { name: package, label: 패키지 설명, type: text }
       - { name: languages, label: 패키지 표기 언어 (확인된 것만), type: string }
       - { name: price, label: "가격 (비워두면 '스토어에서 확인')", type: string }
@@ -158,7 +195,7 @@ content:
       - { name: order, label: 정렬 순서, type: number }
       - { name: body, label: 상세 설명, type: rich-text }
 
-  # ───────── 4. 가이드 · 브랜드 소식 ─────────
+  # ───────── 5. 가이드 · 브랜드 소식 ─────────
   - name: guides
     label: 가이드 · 브랜드 소식
     type: collection
@@ -183,7 +220,7 @@ content:
       - { name: image_alt, label: 사진 설명(대체 텍스트), type: string }
       - { name: body, label: 본문, type: rich-text }
 
-  # ───────── 5. 자주 묻는 질문 ─────────
+  # ───────── 6. 자주 묻는 질문 ─────────
   - name: faq
     label: 자주 묻는 질문 (FAQ)
     type: file
@@ -205,7 +242,7 @@ content:
           - { name: question_en, label: 질문 (영문), type: string }
           - { name: answer_en, label: 답변 (영문), type: text }
 
-  # ───────── 6. 존 · 카테고리 · 브랜드 가치 · 페이지 검색 정보 ─────────
+  # ───────── 7. 존 · 카테고리 · 브랜드 가치 · 페이지 검색 정보 ─────────
   - name: zones
     label: 7개 사용 목적 존
     type: file

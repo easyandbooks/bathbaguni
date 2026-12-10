@@ -6,6 +6,7 @@ export default function (eleventyConfig) {
   const published = (glob) => (api) =>
     api.getFilteredByGlob(glob).filter((item) => item.data.published === true);
   eleventyConfig.addCollection("products", published("src/products/*.md"));
+  eleventyConfig.addCollection("brands", published("src/brands/*.md"));
   eleventyConfig.addCollection("gifts", published("src/gifts/*.md"));
   eleventyConfig.addCollection("guides", published("src/guides/*.md"));
 
