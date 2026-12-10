@@ -6,9 +6,9 @@ permalink: /tools/
 {%- import "macros.njk" as m -%}
 <section class="section tiles" style="padding-bottom:36px">
   <div class="wrap">
-    <span class="eyebrow">SHOP ALL TOOLS</span>
+    <span class="eyebrow">샤워 도구 전체</span>
     <h1>샤워 도구 전체보기</h1>
-    <p class="lead">7개 사용 목적 존과 10개 카테고리로 여러 브랜드의 샤워·목욕 도구를 한곳에서 비교해 보세요.<span class="en" lang="en">All shower tools from many brands, by zone and category.</span></p>
+    <p class="lead">7개 사용 목적 존과 10개 카테고리로 여러 브랜드의 샤워·목욕 도구를 한곳에서 비교해 보세요.</p>
     {% include "partials/declare.njk" %}
   </div>
 </section>
@@ -16,7 +16,7 @@ permalink: /tools/
 <div class="wrap" style="padding-top:28px">
   <nav aria-label="존 바로가기" id="zones">
     <ul class="toc">
-      {% for z in zones.items %}<li><a class="chip" href="#{{ z.id }}">{{ z.code | replace("ZONE ", "") }} {{ z.name }}</a></li>{% endfor %}
+      {% for z in zones.items %}<li><a class="chip" href="#{{ z.id }}">{{ z.name_ko }}</a></li>{% endfor %}
     </ul>
   </nav>
   {% if collections.products | length %}
@@ -32,8 +32,8 @@ permalink: /tools/
   {%- set items = collections.products | inZone(z.id) -%}
   <section class="zone-section" id="{{ z.id }}" aria-labelledby="h-{{ z.id }}">
     <header>
-      <span class="zone-code">{{ z.code }} · <span lang="en">{{ z.name }}</span></span>
-      <h2 id="h-{{ z.id }}">{{ z.question }}<span class="en" lang="en">{{ z.question_en }}</span></h2>
+      <span class="zone-code">{{ z.name_ko }}</span>
+      <h2 id="h-{{ z.id }}">{{ z.question }}</h2>
       <p>{{ z.description }}</p>
     </header>
     {% if items | length %}
@@ -48,17 +48,17 @@ permalink: /tools/
   </div>
 
   <section class="zone-section" aria-labelledby="cat-all">
-    <h2 id="cat-all">10개 카테고리<span class="en" lang="en">10 categories</span></h2>
+    <h2 id="cat-all">10개 카테고리</h2>
     <ul class="parts">
-      {% for c in categories.items %}<li class="part"><h3>{{ c.no }}. {{ c.name }} <span class="en" lang="en" style="display:inline">{{ c.name_en }}</span></h3><p style="margin:0">{{ c.examples }}</p></li>{% endfor %}
+      {% for c in categories.items %}<li class="part"><h3>{{ c.no }}. {{ c.name }} </h3><p style="margin:0">{{ c.examples }}</p></li>{% endfor %}
     </ul>
     {% if categories.coming_soon %}<p class="caption" style="margin-top:12px">{{ categories.coming_soon }}</p>{% endif %}
   </section>
 
   <section class="zone-section" aria-labelledby="price-tier">
-    <h2 id="price-tier">가격 존<span class="en" lang="en">Price tiers</span></h2>
+    <h2 id="price-tier">가격 존</h2>
     <ul class="proof">
-      {% for t in pillars.price_tiers %}<li><h3>{{ t.name }} <span class="en" lang="en" style="display:inline">{{ t.name_en }}</span></h3><p>{{ t.summary }}</p></li>{% endfor %}
+      {% for t in pillars.price_tiers %}<li><h3>{{ t.name }} </h3><p>{{ t.summary }}</p></li>{% endfor %}
     </ul>
   </section>
 </div>

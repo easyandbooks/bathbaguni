@@ -10,7 +10,7 @@
   <meta name="description" content="{{ desc }}">
   {% if siteUrl %}<link rel="canonical" href="{{ siteUrl }}{{ page.url }}">{% endif %}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ site.brand_name }} {{ site.brand_name_en }}">
+  <meta property="og:site_name" content="{{ site.brand_name }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ desc }}">
   {% if siteUrl %}<meta property="og:url" content="{{ siteUrl }}{{ page.url }}">
@@ -28,7 +28,7 @@
 <div class="notice">{{ home.notice or (site.definition ~ " · " ~ site.slogan) }}</div>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="{{ site.brand_name }} {{ site.brand_name_en }} 홈">
+    <a class="logo" href="/" aria-label="{{ site.brand_name }} 홈">
       <img src="{{ site.logo_mark or site.logo }}" alt="" width="771" height="731">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -47,9 +47,7 @@
     <div class="footer-grid">
       <div>
         <img class="lx-footer-logo" src="{{ site.logo_mark_light or site.logo }}" alt="{{ site.logo_alt }}" width="771" height="731" loading="lazy">
-        <p class="lx-wordmark" lang="en">{{ site.brand_name_en }}</p>
-        <p class="muted-f">{{ site.slogan }} · {{ site.definition }}</p>
-        <p class="muted-f" lang="en">{{ site.definition_en }}</p>
+        <p class="muted-f">{{ site.definition }}</p>
       </div>
       <div>
         <h2>고객 안내</h2>
@@ -83,7 +81,7 @@
       {% if site.business.address %}<br>{{ site.business.address }}{% endif %}
     </p>
     {% endif %}
-    <p class="biz">© {{ build.year }} {{ site.brand_name }} {{ site.brand_name_en }}</p>
+    <p class="biz">© {{ build.year }} {{ site.brand_name }}</p>
   </div>
 </footer>
 

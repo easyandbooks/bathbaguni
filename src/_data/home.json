@@ -19,7 +19,7 @@
   "story_title_en": "Why we bring back the bath basket",
   "story": "샤워 도구는 오랫동안 화장품 코너 한쪽에 걸린 부속품이었어요. 바스바구니는 도구를 주인공으로 세웁니다. 목욕탕 가는 길에 들고 다니던 바구니처럼, 내 몸에 맞는 도구를 고르고 담는 즐거움을 다시 제안해요.",
   "story_en": "Shower tools have long been an afterthought next to skincare. We make them the main event: pick the right tool for each part of you, and fill your own bath basket — the Korean way.",
-  "notice": "샤워에 관한 모든 도구를 한곳에서 · K-SPA & SHOWER TOOLS",
+  "notice": "샤워에 관한 모든 도구를 한곳에서",
   "picks_title": "바스바구니가 고른 샤워 도구",
   "picks_title_en": "Picked by BAthBAGUNI",
   "story_image": "/assets/uploads/temp/lux-story-tiles.jpg",
@@ -27,17 +27,19 @@
   "hero_panels": [
     {
       "label_en": "SHOWER TOOLS",
-      "label": "샤워 도구 전체 보기",
+      "label": "여러 브랜드를 한 바구니에",
       "url": "/tools/",
       "image": "/assets/uploads/temp/lux-hero-back-brushes.jpg",
-      "image_alt": "대리석 벽에 기대 둔 투명 손잡이 등 브러시 2개 (임시 사진)"
+      "image_alt": "대리석 벽에 기대 둔 투명 손잡이 등 브러시 2개 (임시 사진)",
+      "title": "샤워 도구"
     },
     {
       "label_en": "GIFT & K-SPA",
-      "label": "기프트 · K-스파 기념품",
+      "label": "바스 블루 기프트 박스",
       "url": "/gift/",
       "image": "/assets/uploads/package/pkg-bath-blue-box.jpg",
-      "image_alt": "바스바구니 로고가 찍힌 바스 블루 기프트 박스 (디자인 시안)"
+      "image_alt": "바스바구니 로고가 찍힌 바스 블루 기프트 박스 (디자인 시안)",
+      "title": "선물 · 기념품"
     }
   ],
   "edit_title": "바스바구니 에디트",
@@ -45,24 +47,27 @@
   "edit_cards": [
     {
       "label_en": "SESHIN ROUTINE",
-      "label": "한국식 세신 루틴",
+      "label": "집에서 하는 한국식 때밀이",
       "url": "/guide/#seshin",
       "image": "/assets/uploads/temp/lux-edit-seshin.jpg",
-      "image_alt": "거품 낸 분홍색 스크럽 장갑을 낀 두 손 (임시 사진)"
+      "image_alt": "거품 낸 분홍색 스크럽 장갑을 낀 두 손 (임시 사진)",
+      "title": "세신 루틴"
     },
     {
       "label_en": "CARE GUIDE",
       "label": "도구 세척 · 건조법",
       "url": "/guide/#hygiene",
       "image": "/assets/uploads/temp/lux-edit-care.jpg",
-      "image_alt": "샤워기 물줄기 아래의 분홍색 스크럽 장갑 (임시 사진)"
+      "image_alt": "샤워기 물줄기 아래의 분홍색 스크럽 장갑 (임시 사진)",
+      "title": "관리 가이드"
     },
     {
       "label_en": "OUR STANDARDS",
-      "label": "바스바구니가 고르는 기준",
+      "label": "바스바구니가 고르는 6가지 기준",
       "url": "/about/",
       "image": "/assets/uploads/temp/lux-edit-standards.jpg",
-      "image_alt": "철제 바구니 옆에 세워 둔 타원형 바디 패드 (임시 사진)"
+      "image_alt": "철제 바구니 옆에 세워 둔 타원형 바디 패드 (임시 사진)",
+      "title": "고르는 기준"
     }
   ],
   "package_title": "바스 블루 기프트 박스",

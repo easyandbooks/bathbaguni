@@ -3,5 +3,5 @@
   { "key": "tools", "label": "샤워 도구 전체보기", "en": "Shop Tools", "url": "/tools/" },
   { "key": "guide", "label": "사용 가이드",     "en": "Guide", "url": "/guide/" },
   { "key": "gift",  "label": "기프트·기념품",    "en": "Gift & Souvenir", "url": "/gift/" },
-  { "key": "about", "label": "브랜드·FAQ",      "en": "About & FAQ", "url": "/about/" }
+  { "key": "about", "label": "브랜드·자주 묻는 질문",      "en": "About & FAQ", "url": "/about/" }
 ]

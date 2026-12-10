@@ -6,7 +6,7 @@ permalink: /about/
 {%- import "macros.njk" as m -%}
 <section class="section tiles" style="padding-bottom:36px">
   <div class="wrap">
-    <span class="eyebrow">ABOUT &amp; FAQ</span>
+    <span class="eyebrow">브랜드 · 자주 묻는 질문</span>
     <h1>브랜드 스토리 · 자주 묻는 질문</h1>
     {% include "partials/declare.njk" %}
   </div>
@@ -15,10 +15,9 @@ permalink: /about/
 <section class="section" aria-labelledby="story-title">
   <div class="wrap">
     <header class="section-head">
-      <h2 id="story-title">{{ about.story_title }}<span class="en" lang="en">{{ site.tagline_en }}</span></h2>
+      <h2 id="story-title">{{ about.story_title }}</h2>
       {% for p in about.story %}<p>{{ p }}</p>{% endfor %}
-      <p class="en" lang="en">{{ about.story_en }}</p>
-    </header>
+          </header>
     <h3>{{ about.criteria_title }}</h3>
     <ul class="checks">{% for c in about.criteria %}<li>{{ c }}</li>{% endfor %}</ul>
   </div>
@@ -26,9 +25,9 @@ permalink: /about/
 
 <section class="section section--sky" aria-labelledby="pillars-title">
   <div class="wrap">
-    <h2 id="pillars-title">바스바구니의 6가지 기준<span class="en" lang="en">Our 6 pillars</span></h2>
+    <h2 id="pillars-title">바스바구니의 6가지 기준</h2>
     <ul class="parts" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      {% for p in pillars.items %}<li class="part"><span class="zone-code">0{{ loop.index }}</span><h3>{{ p.name }} <span class="en" lang="en" style="display:inline">{{ p.name_en }}</span></h3><p style="margin:0">{{ p.summary }}</p></li>{% endfor %}
+      {% for p in pillars.items %}<li class="part"><span class="zone-code">0{{ loop.index }}</span><h3>{{ p.name }} </h3><p style="margin:0">{{ p.summary }}</p></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -36,11 +35,11 @@ permalink: /about/
 {% if collections.brands | length %}
 <section class="section" aria-labelledby="brands-title">
   <div class="wrap">
-    <h2 id="brands-title">바스바구니가 고른 브랜드<span class="en" lang="en">Our brands</span></h2>
+    <h2 id="brands-title">바스바구니가 고른 브랜드</h2>
     <ul class="parts">
       {% for b in collections.brands | sort(false, false, "data.order") %}
       <li class="part">
-        <h3>{{ b.data.name }}{% if b.data.name_en %} <span class="en" lang="en" style="display:inline">{{ b.data.name_en }}</span>{% endif %}</h3>
+        <h3>{{ b.data.name }}</h3>
         {% if b.data.country %}<p class="caption">제조국 {{ b.data.country }}</p>{% endif %}
         {% if b.data.intro %}<p>{{ b.data.intro }}</p>{% endif %}
         {% if b.data.website %}<a href="{{ b.data.website }}" rel="noopener" target="_blank">공식 사이트</a>{% endif %}
@@ -53,7 +52,7 @@ permalink: /about/
 
 <section class="section faq" id="faq" aria-labelledby="faq-title">
   <div class="wrap" style="max-width:860px">
-    <h2 id="faq-title">자주 묻는 질문<span class="en" lang="en">FAQ</span></h2>
+    <h2 id="faq-title">자주 묻는 질문</h2>
     {%- set shown = faq.items | selectattr("published") -%}
     {% for groupName, qs in shown | groupby("group") %}
       <h3 class="faq-group">{{ groupName }}</h3>
@@ -62,7 +61,7 @@ permalink: /about/
         <summary>{{ q.question }}</summary>
         <div class="a">
           <p>{{ q.answer }}</p>
-          {% if q.answer_en %}<p class="en" lang="en"><strong>{{ q.question_en }}</strong><br>{{ q.answer_en }}</p>{% endif %}
+          
         </div>
       </details>
       {% endfor %}

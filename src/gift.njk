@@ -6,9 +6,9 @@ permalink: /gift/
 {%- import "macros.njk" as m -%}
 <section class="section tiles" style="padding-bottom:36px">
   <div class="wrap">
-    <span class="eyebrow">GIFT &amp; K-SPA SOUVENIR</span>
+    <span class="eyebrow">선물 · 한국 목욕 기념품</span>
     <h1>기프트 · K-스파 기념품</h1>
-    <p class="lead">{{ gift.intro }}<span class="en" lang="en">{{ gift.intro_en }}</span></p>
+    <p class="lead">{{ gift.intro }}</p>
     {% include "partials/declare.njk" %}
     <div class="btn-row">{{ m.store_button(site, "스토어에서 선물 고르기", "btn") }}<a class="btn btn--ghost" href="#sets">추천 세트 보기</a></div>
   </div>
@@ -17,12 +17,12 @@ permalink: /gift/
 <section class="section" aria-labelledby="pkg-title">
   <div class="wrap">
     <header class="section-head">
-      <h2 id="pkg-title">바스바구니 패키지<span class="en" lang="en">Our packaging</span></h2>
+      <h2 id="pkg-title">바스바구니 패키지</h2>
       <p>여러 브랜드 도구를 골라 담아도 하나의 바스바구니 선물로 완성돼요.</p>
     </header>
     <ul class="pkg">
       {% for p in gift.package %}
-      <li>{% if p.image %}<img class="pkg-img" src="{{ p.image }}" alt="{{ p.image_alt }}" width="900" height="900" loading="lazy">{% else %}{{ m.photo("", "", p.name ~ " 사진 (실제 촬영본으로 교체)", "ratio-1") }}{% endif %}<div class="txt"><h3>{{ p.name }} <span class="en" lang="en">{{ p.name_en }}</span></h3><p style="margin:0">{{ p.text }}</p></div></li>
+      <li>{% if p.image %}<img class="pkg-img" src="{{ p.image }}" alt="{{ p.image_alt }}" width="900" height="900" loading="lazy">{% else %}{{ m.photo("", "", p.name ~ " 사진 (실제 촬영본으로 교체)", "ratio-1") }}{% endif %}<div class="txt"><h3>{{ p.name }} </h3><p style="margin:0">{{ p.text }}</p></div></li>
       {% endfor %}
     </ul>
     <p class="caption" style="margin-top:12px">{{ gift.package_note }}</p>
@@ -32,7 +32,7 @@ permalink: /gift/
 <section class="section section--sky" id="sets" aria-labelledby="sets-title">
   <div class="wrap">
     <header class="section-head">
-      <h2 id="sets-title">상황별 추천 세트<span class="en" lang="en">Gift sets for every occasion</span></h2>
+      <h2 id="sets-title">상황별 추천 세트</h2>
     </header>
     {% if collections.gifts | length %}
     <ul class="grid">
@@ -41,7 +41,7 @@ permalink: /gift/
         {{ m.photo(g.data.image, g.data.image_alt or g.data.title, g.data.title) }}
         <div class="card-body">
           {% if g.data.occasion %}<span class="card-tag">{{ g.data.occasion | join(" · ") }}</span>{% endif %}
-          <h3 class="card-title">{{ g.data.title }}{% if g.data.title_en %}<span class="en" lang="en">{{ g.data.title_en }}</span>{% endif %}</h3>
+          <h3 class="card-title">{{ g.data.title }}</h3>
           {% if g.data.items | length %}<ul class="card-sum" style="padding-left:1.1em">{% for i in g.data.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
           {% if g.data.package %}<p class="card-sum">{{ g.data.package }}</p>{% endif %}
           {% if g.data.languages %}<p class="card-sum">안내 언어: {{ g.data.languages }}</p>{% endif %}
@@ -54,21 +54,13 @@ permalink: /gift/
     </ul>
     {% else %}
     <ul class="parts">
-      {% for o in gift.occasions %}<li class="part"><h3>{{ o.title }}{% if o.title_en %} <span class="en" lang="en" style="display:inline">{{ o.title_en }}</span>{% endif %}</h3><p style="margin:0">{{ o.text }}</p>{% if o.text_en %}<p class="en" lang="en">{{ o.text_en }}</p>{% endif %}</li>{% endfor %}
+      {% for o in gift.occasions %}<li class="part"><h3>{{ o.title }}</h3><p style="margin:0">{{ o.text }}</p></li>{% endfor %}
     </ul>
     <p class="caption" style="margin-top:12px">세트 구성과 가격은 준비되는 대로 공개할게요.</p>
     {% endif %}
   </div>
 </section>
 
-<section class="section" lang="en" aria-labelledby="visitor-title">
-  <div class="wrap">
-    <span class="eyebrow">FOR VISITORS</span>
-    <h2 id="visitor-title">{{ gift.foreign_title }}</h2>
-    <p>{{ gift.foreign_text }}</p>
-    <div class="btn-row"><a class="btn" href="/guide/#seshin">Seshin routine guide</a><a class="btn btn--ghost" href="/tools/#travel">ZONE 07 TRAVEL</a></div>
-  </div>
-</section>
 
 <section class="section section--sky" aria-labelledby="group-title">
   <div class="wrap">

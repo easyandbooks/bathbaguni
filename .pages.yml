@@ -14,19 +14,19 @@ content:
       - { name: brand_name_en, label: 영문 표기, type: string, required: true }
       - { name: slogan, label: 서브 슬로건, type: string }
       - { name: definition, label: 브랜드 정의 문장, type: string }
-      - { name: definition_en, label: 브랜드 정의 (영문), type: string }
+      - { name: definition_en, label: 브랜드 정의 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: tagline, label: 브랜드 카피, type: string }
-      - { name: tagline_en, label: 브랜드 카피 (영문), type: string }
+      - { name: tagline_en, label: 브랜드 카피 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: intro, label: 브랜드 소개 문단 (모든 페이지 상단 선언 문장), type: text }
-      - { name: intro_en, label: 브랜드 소개 문단 (영문), type: text }
+      - { name: intro_en, label: 브랜드 소개 문단 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - name: hero
         label: 홈 첫 화면
         type: object
         fields:
           - { name: title, label: 제목, type: string }
           - { name: subtitle, label: 보조 문구, type: text }
-          - { name: title_en, label: 제목 (영문), type: string }
-          - { name: subtitle_en, label: 보조 문구 (영문), type: string }
+          - { name: title_en, label: 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
+          - { name: subtitle_en, label: 보조 문구 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: image, label: 대표 이미지, type: image }
           - { name: image_alt, label: 대표 이미지 설명(대체 텍스트), type: string }
       - name: site_url
@@ -76,9 +76,9 @@ content:
     fields:
       - { name: published, label: 사이트에 공개, type: boolean, default: false }
       - { name: name, label: 브랜드명, type: string, required: true }
-      - { name: name_en, label: 브랜드명 (영문), type: string }
+      - { name: name_en, label: 브랜드명 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: intro, label: 브랜드 소개 (확인된 사실만), type: text }
-      - { name: intro_en, label: 브랜드 소개 (영문), type: text }
+      - { name: intro_en, label: 브랜드 소개 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - { name: country, label: 제조국, type: string }
       - { name: website, label: 공식 사이트, type: string }
       - { name: logo, label: 브랜드 로고, type: image }
@@ -98,7 +98,7 @@ content:
     fields:
       - { name: published, label: 사이트에 공개, type: boolean, default: false }
       - { name: title, label: 상품명, type: string, required: true }
-      - { name: title_en, label: 상품명 (영문), type: string }
+      - { name: title_en, label: 상품명 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - name: brand
         label: 브랜드
         type: reference
@@ -107,7 +107,7 @@ content:
           search: name
           label: "{name}"
       - { name: curator_note, label: 바스바구니가 고른 이유 (한 줄), type: string }
-      - { name: curator_note_en, label: 고른 이유 (영문), type: string }
+      - { name: curator_note_en, label: 고른 이유 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - name: zone
         label: 사용 목적 존
         type: select
@@ -145,7 +145,7 @@ content:
             - { value: core, label: 코어 }
             - { value: premium, label: 프리미엄 }
       - { name: summary, label: "사용 부위/목적 (한 줄 설명)", type: string }
-      - { name: summary_en, label: "한 줄 설명 (영문)", type: string }
+      - { name: summary_en, label: "한 줄 설명 (영문) - 영문몰용, 지금은 표시 안 됨", type: string }
       - { name: material, label: 소재, type: string }
       - { name: care, label: 세척·건조법, type: text }
       - { name: price, label: "가격 (비워두면 '스토어에서 확인' 표시)", type: string }
@@ -167,7 +167,7 @@ content:
     fields:
       - { name: published, label: 사이트에 공개, type: boolean, default: false }
       - { name: title, label: 세트명, type: string, required: true }
-      - { name: title_en, label: 세트명 (영문), type: string }
+      - { name: title_en, label: 세트명 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - name: occasion
         label: 추천 상황
         type: select
@@ -197,7 +197,7 @@ content:
     fields:
       - { name: published, label: 사이트에 공개, type: boolean, default: false }
       - { name: title, label: 제목, type: string, required: true }
-      - { name: title_en, label: 제목 (영문), type: string }
+      - { name: title_en, label: 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - name: type
         label: 종류
         type: select
@@ -229,8 +229,8 @@ content:
               values: [브랜드 소개, 구매처 및 배송, 부위별 도구 추천, 소재 · 위생 · 교체주기, 선물 · 외국인 기념품]
           - { name: question, label: 질문, type: string }
           - { name: answer, label: 답변 (확인된 사실만), type: text }
-          - { name: question_en, label: 질문 (영문), type: string }
-          - { name: answer_en, label: 답변 (영문), type: text }
+          - { name: question_en, label: 질문 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
+          - { name: answer_en, label: 답변 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
 
   # ───────── 7. 존 · 카테고리 · 브랜드 가치 · 페이지 검색 정보 ─────────
   - name: zones
@@ -245,10 +245,10 @@ content:
         fields:
           - { name: id, label: "ID (영문, 바꾸지 마세요)", type: string }
           - { name: code, label: 번호, type: string }
-          - { name: name, label: 존 이름 (영문), type: string }
+          - { name: name, label: 존 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: name_ko, label: 존 이름 (한글), type: string }
           - { name: question, label: 질문형 헤드라인, type: string }
-          - { name: question_en, label: 질문형 헤드라인 (영문), type: string }
+          - { name: question_en, label: 질문형 헤드라인 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: description, label: 설명, type: string }
           - { name: image, label: 사진, type: image }
           - { name: image_alt, label: 사진 설명, type: string }
@@ -266,7 +266,7 @@ content:
           - { name: id, label: "ID (영문, 바꾸지 마세요)", type: string }
           - { name: no, label: 번호, type: string }
           - { name: name, label: 이름, type: string }
-          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: name_en, label: 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: examples, label: 대표 품목, type: string }
       - { name: coming_soon, label: 확장 예정 라인, type: string }
 
@@ -281,7 +281,7 @@ content:
         list: true
         fields:
           - { name: name, label: 이름, type: string }
-          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: name_en, label: 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: summary, label: 설명, type: string }
       - name: price_tiers
         label: 가격 존
@@ -290,7 +290,7 @@ content:
         fields:
           - { name: id, label: "ID (바꾸지 마세요)", type: string }
           - { name: name, label: 이름, type: string }
-          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: name_en, label: 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: summary, label: 설명, type: string }
 
   - name: pages
@@ -348,28 +348,28 @@ content:
           - { name: title, label: 제목, type: string }
           - { name: text, label: 설명, type: text }
       - { name: zones_title, label: 존 섹션 제목, type: string }
-      - { name: zones_title_en, label: 존 섹션 제목 (영문), type: string }
+      - { name: zones_title_en, label: 존 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: story_title, label: 브랜드 이야기 제목, type: string }
-      - { name: story_title_en, label: 브랜드 이야기 제목 (영문), type: string }
+      - { name: story_title_en, label: 브랜드 이야기 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: story, label: 브랜드 이야기, type: text }
-      - { name: story_en, label: 브랜드 이야기 (영문), type: text }
+      - { name: story_en, label: 브랜드 이야기 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - { name: notice, label: 맨 위 안내 띠 문구, type: string }
       - name: hero_panels
         label: 첫 화면 큰 사진 2칸
         type: object
         list: true
         fields:
-          - { name: label_en, label: 큰 영문 글씨, type: string }
-          - { name: label, label: 작은 한글 글씨, type: string }
+          - { name: title, label: 큰 글씨, type: string }
+          - { name: label, label: 작은 글씨, type: string }
           - { name: url, label: "연결 주소 (예: /tools/)", type: string }
           - { name: image, label: "사진 (세로 4:5 권장)", type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
       - { name: story_image, label: "브랜드 이야기 가로 사진 (비우면 사진 없이 표시)", type: image }
       - { name: story_image_alt, label: 브랜드 이야기 사진 설명, type: string }
       - { name: package_title, label: 블루 패키지 섹션 제목, type: string }
-      - { name: package_title_en, label: 블루 패키지 섹션 제목 (영문), type: string }
+      - { name: package_title_en, label: 블루 패키지 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: package_text, label: 블루 패키지 섹션 설명, type: text }
-      - { name: package_text_en, label: 블루 패키지 섹션 설명 (영문), type: text }
+      - { name: package_text_en, label: 블루 패키지 섹션 설명 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - name: package_images
         label: 블루 패키지 사진 (4장 권장)
         type: object
@@ -379,16 +379,16 @@ content:
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
       - { name: package_note, label: 패키지 시안 안내 문구, type: string }
       - { name: picks_title, label: 추천 상품 섹션 제목, type: string }
-      - { name: picks_title_en, label: 추천 상품 섹션 제목 (영문), type: string }
+      - { name: picks_title_en, label: 추천 상품 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - { name: edit_title, label: 에디트 섹션 제목, type: string }
-      - { name: edit_title_en, label: 에디트 섹션 제목 (영문), type: string }
+      - { name: edit_title_en, label: 에디트 섹션 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
       - name: edit_cards
         label: 에디트 사진 3칸 (가이드·기준 연결)
         type: object
         list: true
         fields:
-          - { name: label_en, label: 큰 영문 글씨, type: string }
-          - { name: label, label: 작은 한글 글씨, type: string }
+          - { name: title, label: 큰 글씨, type: string }
+          - { name: label, label: 작은 글씨, type: string }
           - { name: url, label: "연결 주소 (예: /tools/)", type: string }
           - { name: image, label: "사진 (세로 3:4 권장)", type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
@@ -399,7 +399,7 @@ content:
     path: src/_data/guide.json
     fields:
       - { name: intro, label: 첫 문단, type: text }
-      - { name: intro_en, label: 첫 문단 (영문), type: text }
+      - { name: intro_en, label: 첫 문단 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - name: parts
         label: 부위별 고르는 법
         type: object
@@ -407,7 +407,7 @@ content:
         fields:
           - { name: zone, label: "연결할 존 ID (body, back, scalp, foot 등)", type: string }
           - { name: title, label: 제목, type: string }
-          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: title_en, label: 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: text, label: 설명, type: text }
       - { name: seshin_title, label: 세신 루틴 제목, type: string }
       - name: seshin_steps
@@ -424,7 +424,7 @@ content:
           - { name: ja, label: 일본어 이름, type: string }
           - { name: ja_text, label: 일본어 설명, type: text }
       - { name: seshin_note, label: 세신 주의사항, type: text }
-      - { name: seshin_note_en, label: 세신 주의사항 (영문), type: text }
+      - { name: seshin_note_en, label: 세신 주의사항 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - name: hygiene
         label: 위생 관리 수칙
         type: object
@@ -439,14 +439,14 @@ content:
     path: src/_data/gift.json
     fields:
       - { name: intro, label: 첫 문단, type: text }
-      - { name: intro_en, label: 첫 문단 (영문), type: text }
+      - { name: intro_en, label: 첫 문단 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - name: package
         label: 패키지 구성 소개
         type: object
         list: true
         fields:
           - { name: name, label: 이름, type: string }
-          - { name: name_en, label: 이름 (영문), type: string }
+          - { name: name_en, label: 이름 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: text, label: 설명, type: text }
           - { name: image, label: 사진, type: image }
           - { name: image_alt, label: 사진 설명 (대체 텍스트), type: string }
@@ -457,11 +457,11 @@ content:
         list: true
         fields:
           - { name: title, label: 제목, type: string }
-          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: title_en, label: 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
           - { name: text, label: 설명, type: text }
-          - { name: text_en, label: 설명 (영문), type: text }
-      - { name: foreign_title, label: 외국인 안내 제목 (영문), type: string }
-      - { name: foreign_text, label: 외국인 안내 (영문), type: text }
+          - { name: text_en, label: 설명 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
+      - { name: foreign_title, label: 외국인 안내 제목 (영문) - 영문몰용, 지금은 표시 안 됨, type: string }
+      - { name: foreign_text, label: 외국인 안내 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - { name: group_title, label: 단체 선물 제목, type: string }
       - { name: group_text, label: 단체 선물 설명, type: text }
 
