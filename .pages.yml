@@ -354,6 +354,8 @@ content:
       - { name: story, label: 브랜드 이야기, type: text }
       - { name: story_en, label: 브랜드 이야기 (영문) - 영문몰용, 지금은 표시 안 됨, type: text }
       - { name: notice, label: 맨 위 안내 띠 문구, type: string }
+      - { name: hero_tag, label: 첫 화면 서브 태그 (제목 위 작은 글씨), type: string }
+      - { name: hero_body, label: 첫 화면 본문, type: text }
       - name: hero_panels
         label: 첫 화면 큰 사진 2칸
         type: object

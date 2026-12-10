@@ -20,10 +20,10 @@ permalink: /
 <section class="lx-intro" aria-labelledby="hero-title">
   <div class="wrap lx-narrow">
     <img class="lx-biglogo" src="{{ site.logo_mark or site.logo }}" alt="{{ site.logo_alt }}" width="771" height="731">
-    <p class="lx-kicker">{{ site.definition }}</p>
+    <p class="lx-kicker">{{ home.hero_tag or site.definition }}</p>
     <h1 id="hero-title" class="lx-h1">{{ site.hero.title }}</h1>
     <p class="lx-sub">{{ site.hero.subtitle }}</p>
-    {% include "partials/declare.njk" %}
+    {% if home.hero_body %}<p class="declare">{{ home.hero_body }}</p>{% else %}{% include "partials/declare.njk" %}{% endif %}
   </div>
 </section>
 

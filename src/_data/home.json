@@ -17,10 +17,10 @@
   "zones_title_en": "Shop by zone",
   "story_title": "목욕탕 바구니를 다시 꺼내는 이유",
   "story_title_en": "Why we bring back the bath basket",
-  "story": "샤워 도구는 오랫동안 화장품 코너 한쪽에 걸린 부속품이었어요. 바스바구니는 도구를 주인공으로 세웁니다. 목욕탕 가는 길에 들고 다니던 바구니처럼, 내 몸에 맞는 도구를 고르고 담는 즐거움을 다시 제안해요.",
+  "story": "그동안 샤워용품은 늘 화장품 코너 한쪽에 걸린 부속품에 불과했습니다. 바스바구니는 작지만 매일 쓰는 샤워 도구들을 욕실의 주인공으로 다시 세웁니다.",
   "story_en": "Shower tools have long been an afterthought next to skincare. We make them the main event: pick the right tool for each part of you, and fill your own bath basket — the Korean way.",
   "notice": "샤워에 관한 모든 도구를 한곳에서",
-  "picks_title": "바스바구니가 고른 샤워 도구",
+  "picks_title": "바스바구니가 엄선한 샤워용품",
   "picks_title_en": "Picked by BAthBAGUNI",
   "story_image": "/assets/uploads/temp/lux-story-tiles.jpg",
   "story_image_alt": "타일 벽에 나란히 붙인 원형 홀더 4개 (임시 사진)",
@@ -31,7 +31,7 @@
       "url": "/tools/",
       "image": "/assets/uploads/temp/lux-hero-back-brushes.jpg",
       "image_alt": "대리석 벽에 기대 둔 투명 손잡이 등 브러시 2개 (임시 사진)",
-      "title": "샤워 도구"
+      "title": "샤워용품"
     },
     {
       "label_en": "GIFT & K-SPA",
@@ -72,7 +72,7 @@
   ],
   "package_title": "바스 블루 기프트 박스",
   "package_title_en": "The Bath Blue Gift Box",
-  "package_text": "여러 브랜드 도구를 골라 담아도, 바스바구니 패키지로 하나의 선물이 돼요. 집들이·자취 선물부터 한국 여행 기념품까지.",
+  "package_text": "서로 다른 브랜드의 샤워용품을 조합해도, 시그니처 '바스 블루 기프트 박스'에 담아 하나의 완성된 선물로 전해드립니다.",
   "package_text_en": "Mix tools from different brands and give them as one BAthBAGUNI gift.",
   "package_images": [
     {
@@ -92,5 +92,7 @@
       "image_alt": "바스바구니 띠지를 두른 천 파우치 (디자인 시안)"
     }
   ],
-  "package_note": "패키지 이미지는 디자인 시안이에요. 실제 포장 구성은 스토어 안내를 확인해 주세요."
+  "package_note": "패키지 이미지는 디자인 시안이에요. 실제 포장 구성은 스토어 안내를 확인해 주세요.",
+  "hero_tag": "머리부터 발끝까지, 내 피부에 꼭 맞는 샤워용품 전문 편집숍",
+  "hero_body": "익숙한 국민 아이템부터 새롭게 발견한 전문 브랜드까지. 부위별·소재별로 비교하고 내 욕실에 꼭 맞는 샤워 루틴을 완성해 보세요. 여러 브랜드의 샤워용품을 골라 담아도 바스 블루 기프트 박스로 한 번에 선물할 수 있는 샤워용품 큐레이션 편집숍, 바스바구니(BAthBAGUNI)입니다."
 }
